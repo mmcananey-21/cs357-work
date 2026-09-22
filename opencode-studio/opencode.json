@@ -5,8 +5,10 @@
     "*": "ask",
     "bash": {
       "*": "ask",
-      "git *": "allow"
+      "git *": "allow",
+      "rm *": "deny"
     },
+    "edit": "deny",
     "task": "deny"
   },
   "agent": {
