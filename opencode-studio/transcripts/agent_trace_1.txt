@@ -1,6 +1,11 @@
 # agent_trace_1.txt
-# Part 4 Step 3 plan-mode builder run
-# command: opencode run --agent builder "Read CHARTER.md, AGENTS.md, and .ai/CURRENT_TASK.md.  Then implement spec.md.  Show me your plan first and stop."
+# Part 4 Step 3 plan-mode builder run (rejected plan, then the work turn)
+# command (plan): opencode run --agent builder "Read CHARTER.md, AGENTS.md, and
+#   .ai/CURRENT_TASK.md.  Then implement spec.md.  Show me your plan first and stop."
+# The plan it produced was rejected (see 02-plan-rejected.md; ranked values 5 and 4).
+# Work turn (smaller, more specific instruction, per the assignment's troubleshooting):
+#   opencode run --agent builder --auto "Your only task is to use the write tool to
+#   create the file artifact/workbench_runbook.md with this exact content: ..."
 
 > builder · llama3.2
 
