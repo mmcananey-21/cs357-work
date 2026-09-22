@@ -14,6 +14,11 @@
       "description": "Implements spec.md inside artifact/ under the project system prompt",
       "mode": "primary",
       "prompt": "{file:./system_prompt.txt}"
+    },
+    "cleanup": {
+      "description": "Two-tool experiment agent for the Part 3 gate runs",
+      "mode": "primary",
+      "tools": { "bash": true, "read": true }
     }
   },
   "provider": {
