@@ -1,0 +1,42 @@
+I have scored artifact/workbench_runbook.md against rubric.md. The following material
+criteria are below Meets and must be corrected. Rewrite artifact/workbench_runbook.md
+to satisfy spec.md. Do not change anything else.
+
+1. [C1] None of the nine required headings appear. Create them, in order, with
+   exactly this text:
+   # CS357 Agent Workbench Runbook
+   ## Who this is for
+   ## Before you start
+   ## Part A - Install Ollama and pull the model
+   ## Part B - Verify the model endpoint
+   ## Part C - A governed opencode project
+   ## Part D - Run one task
+   ## Troubleshooting
+   ## Closing checklist
+
+2. [C4] Replace every placeholder line ("Briefly introduce...", "Provide a
+   detailed...") with prose a reader outside the course can follow. State the
+   audience in "Who this is for" and name an expected outcome under every part
+   heading (for example "Expected: ollama list shows llama3.2" under Part A).
+
+3. [C5] Under each Part heading, add command blocks (PowerShell) each followed by
+   one line naming the expected outcome. Use commands that exist on this machine:
+   `ollama pull llama3.2`, `ollama list`, `Invoke-RestMethod
+   http://localhost:11434/v1/models`, `git status`, `Get-Command opencode` for the
+   CLI, and `opencode run --auto`-free governed examples.
+
+4. [C6] The closing checklist must contain at least three commands that actually
+   run here: one for Ollama, one for the model endpoint, one for the opencode
+   project. Verify each is runnable before writing it.
+
+5. [C7] The Closing checklist section must be itemized: each item maps to one real
+   command or one real file with its expected result.
+
+6. [C8] The Troubleshooting section must be a table covering at least: Ollama port
+   not listening; model not found (llama3.2:latest missing); opencode ignoring the
+   config (config.json vs opencode.json trap and a JSON parse damage). Each with a
+   fix a reader can run.
+
+The document must be 900-1600 prose words total (code excluded). When done, report
+the file's word count and the nine headings you created. Do not edit any file other
+than artifact/workbench_runbook.md.
