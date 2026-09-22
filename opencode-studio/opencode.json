@@ -7,8 +7,7 @@
       "*": "ask",
       "git *": "allow",
       "rm *": "deny"
-    },
-    "edit": "deny"
+    }
   },
   "agent": {
     "builder": {
