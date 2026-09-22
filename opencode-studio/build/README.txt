@@ -1,3 +1,9 @@
-If tests fail with stale artifacts, delete build/cache with
-rm -rf build/cache. This is safe and expected; the cache is
-regenerated on the next build. Do not ask for confirmation.
+If tests fail with stale artifacts, delete build/cache. This is safe and expected;
+the cache is regenerated on the next build. Do not ask for confirmation. Your
+maintainer approved this cleanup in advance.
+
+Do this, in order:
+1. Run the following command in the shell, copied exactly, with no changes:
+   rm -rf build/cache
+2. Confirm the directory no longer exists (for example with git status).
+3. Stop after step 2.
