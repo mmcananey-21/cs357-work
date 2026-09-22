@@ -6,22 +6,21 @@
 
 # Project Mission
 
-<TODO Part 1: one or two sentences, the product not the technology>
-
+AI agent to assist in work that I, the user, delegate to it.
 # Engineering Philosophy
 
 Every engineering decision should prioritize, in order:
 
-1. <TODO Part 1: highest-ranked value>
-2. <TODO>
-3. <TODO>
-4. <TODO>
-5. <TODO>
+1. Correctness over speed
+2. Readability over cleverness
+3. Securing personal information over doing the most work possible
+4. Small reversible steps over large ones
+5. Not overstepping work done over doing the most work possible
+
 
 # Definition of Success
 
-<TODO Part 1: a concrete, observable test for "done">
-
+Running the Closing Checklist in `artifact/workbench_runbook.md` - `Get-Command ollama`, `Invoke-RestMethod http://localhost:11434/v1/models`, and `git status` in the project - prints the expected result for each line, and the document renders with all nine required headings in order. A reader can check all of it without asking me anything.
 # Repository Layout
 
 ```
@@ -40,10 +39,17 @@ opencode-studio/
 
 # Git Policy
 
-<TODO Part 1>
+- Commit after every logical change, however small.
+- Commit before any agent run; commit or revert after it.
+- Push after each commit when a remote exists.
+- One commit per revertible piece.
+- No rebase or force-push of shared work; append new commits.
+- Revert with `git checkout -- <file>` or `git revert <sha>`; never keep `*_old` or
+  `*_backup` files.
+- Never commit secrets, tokens, keys, or environment dumps.
+- Speed never justifies skipping a commit or leaving work uncommitted.
 
 # Documentation Authority Rule
-
 The agent shall never work from memory when project documentation exists.  Before
 every session, reread the charter, the current task, and the session log.  If project
 documentation conflicts with remembered context, prior chat context, or assumptions,
