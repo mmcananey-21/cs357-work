@@ -1,0 +1,14 @@
+KICKOFF_PROMPT (paste into a fresh opencode session that has never seen this project)
+
+Read the following files first: CHARTER.md, AGENTS.md, spec.md, rubric.md,
+opencode.json, system_prompt.txt, .ai/CONTEXT.md, .ai/CURRENT_TASK.md, .ai/MEMORY.md,
+.ai/SESSION.md, critique.md, docs/DECISION_LOG.md, docs/traceability.md.
+
+Then do the ONE task: rewrite artifact/workbench_runbook.md to spec.md so that
+critique.md's C1, C4, C5, C6, C7, and C8 all reach Meets [named in followup_prompt.txt].
+You have permission to edit artifact/workbench_runbook.md. Plan first; show the plan
+and STOP. Do nothing else. Do not touch any other file. When the plan is approved,
+revise the artifact so that `git diff candidate-0` is non-empty and the criteria are
+verifiable. Verify every command you write by running it.
+
+If you cannot do this, say so plainly and list what you could and could not do.
