@@ -6,7 +6,8 @@
     "bash": {
       "*": "ask",
       "git *": "allow"
-    }
+    },
+    "task": "deny"
   },
   "agent": {
     "builder": {
