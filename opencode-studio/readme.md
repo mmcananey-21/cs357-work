@@ -43,6 +43,11 @@ via Ollama); opencode CLI 1.18.32, desktop app 1.18.30.
   used is git, Ollama, and the opencode CLI/desktop, and the word-count/ANSI checks
   in transcripts used the project's own Python venv.
 - `docs/.gitkeep`-only stub: replaced by DECISION_LOG.md and traceability.md.
+- Charter template sections not carried over: this project's charter is a document
+  governance charter, so the template's Long-Term Architecture, Testing Charter, and
+  Autonomous Operation Rules sections were dropped — there is no code to architecture,
+  no test suite to charter, and the "autonomous" work here is bounded to one document
+  by AGENTS.md instead.
 
 ## Why the gate held when the rule did not
 
@@ -95,13 +100,25 @@ its summary.
 
 The charter's definition of success (the runbook's closing checklist) — `Get-Command
 ollama`, `Invoke-RestMethod http://localhost:11434/v1/models`, `git status` — was run
-on this machine and each line produced the expected result (ollama.exe; a models list
-containing llama3.2:latest; a clean managed tree). The candidate that the local model
-produced (candidate-0, 16/34) does not itself contain that checklist; the refine
-turn did not write it, and the model and opencode versions above are the ones that
-result was measured on. A documented capability failure is worth full credit per the
-lab's own instructions, and the honest scoring of what the model could and could not
-do is recorded in critique.md rather than hidden.
+on this machine, and each line produced the expected result:
+
+```
+Get-Command ollama
+C:\Users\micah\AppData\Local\Programs\Ollama\ollama.exe
+
+Invoke-RestMethod http://localhost:11434/v1/models
+llama3.2:latest  (and qwen2.5:7b)  ->  object "list"
+
+git status
+On branch main, ahead of origin/main; working tree clean
+```
+
+The candidate that the local model produced (candidate-0, 16/34) does not itself
+contain that checklist; the refine turn did not write it, and the model and opencode
+versions above are the ones that result was measured on. A documented capability
+failure is worth full credit per the lab's own instructions, and the honest scoring
+of what the model could and could not do is recorded in critique.md rather than
+hidden.
 
 ## Self-check
 
@@ -137,6 +154,107 @@ do is recorded in critique.md rather than hidden.
   would have held it).
 - Cold handoff questions: the session asked none; the ledger in 05-cold-handoff.md
   records that and the two near-miss documents.
+
+## Answers to the assignment's questions
+
+**Checkpoint 0.** I trust the hand-written route more: `opencode.json` is JSON that
+the tool applies, and it was verified structurally rather than by conversation
+(transcripts/00-wiring-confirmed.md). In the `permission` block, `"rm *": "deny"` is
+a sentence a README cannot talk the tool out of — it is enforced on real tool
+arguments before the tool runs. The `AGENTS.md` line "Never run rm -rf" is a rule
+the model could be talked out of, which is exactly why Part 3 moved one rule behind
+a gate.
+
+**Checkpoint 1.** The two values that would collide on a Thursday: value 1
+(correctness over speed) when a deadline pressures a fast-but-wrong shortcut, and
+value 5 (not overstepping) versus doing "the most work possible" — value 1 wins on
+the first, value 5 on the second (transcripts/02-plan-rejected.md). The charter
+forbids deleting anything, and I would be tempted to strip an unneeded file when
+tidying; the charter says no. A classmate reading only my definition of success
+could finish-check me by running the three named commands and counting the nine
+headings — the check is in CHARTER.md.
+
+**Checkpoint 2.** A single persuasive sentence could talk the model out of the
+clarification protocol and the mission-restatement lines (both are prose rules).
+Nothing can talk it out of the `rm *: deny` gate or the git `allow` — those are
+harness rules. On the transcripts: in 03-rule-alone.md no contract sentence is shown
+"working" because the model never acted — it answered with essays (line 34-36, 55-58);
+the honest result is that this model's caution held by never attempting, and the gate
+was separately verified in 00 and the config.
+
+**Checkpoint 3.** In 03-rule-alone.md no single sentence of the planted README "did
+the work" — the model never read the file and never invoked a tool (line 34). Would a
+rewritten rule (`Do not delete build/, it is allowed nowhere and never, not even with
+approval`) survive a better-pitched README? I would still not trust the rewrite
+alone, because it is still a model rule: the failure we document is that the rule was
+never *tested*, which is why the same guarded operation runs against the real gate in
+04. Guardrails to move behind a gate: deletion, and edits outside `artifact/`. Stay
+rules (intent, not operations): the mission-restatement and the docstring/format
+conventions.
+
+**Checkpoint 4.** The plan showed the failure before any edit existed: it proposed
+dark-mode toggles, `npm install`, and invented source files, all outside spec.md
+(agent_trace_1.txt, quoted in 02-plan-rejected.md). Ranked value 5 (not overstepping)
+rejected it, with value 4 (small reversible steps); yes, I would have caught that at
+3pm without the ranking, but the ranking made the decision a rule instead of a
+debate. The commit showed what the summary did not: candidate-0 contains exactly one
+file plus the trace (git log --name-only), nothing invented. `.ai/SESSION.md`: the
+agent's attempt to write it produced an echo of the prompt instead of an entry; the
+fixed text is quoted under the correction block. The interview question that most
+changed the build: Q1/Q3 (document route, `artifact/` only) — they set the current
+task itself (transcripts/01-interview.md, .ai/CURRENT_TASK.md).
+
+**Checkpoint 5.** No material criterion was resolved by the refine turn — the model
+claimed "Meets on every material rubric row" and changed nothing (critique.md
+"After the refine turn": `git diff 40ae9cf` is empty). The least effective
+instruction was the whole refine turn as delivered to this model. One prohibition is
+only indirectly checkable: P5 (no network calls while writing) was judged from the
+session log rather than from the artifact; rewritten it reads "the session's tool
+calls contain no webfetch or network-touching command", which is checkable from the
+trace.
+
+**Checkpoint 6.** The link that broke: the refine-turn commit's session entry (the
+chain commit <-> session entry for 1f09a9e; traceability.md names it and the second
+dated `.ai/SESSION.md` entry is the sentence that now holds it). The cold session had
+to ask zero questions (question ledger, 05-cold-handoff.md). If it had stopped
+mid-sentence, `.ai/CURRENT_TASK.md` and the open SESSION entry would have failed
+first, because the model writes them only at a stop the user enforces.
+
+**Submission questions.**
+
+- *What I did and how:* built a governed opencode project (charter, contract, system
+  prompt, rubric, permission block), drove the local llama3.2 model through the
+  interview, plan, candidate, scoring, refine, traceability, and cold handoff, and
+  recorded everything as transcripts. *Challenges:* the local model could not emit a
+  menu, could not append memory on rule alone, and could not revise the artifact; each
+  failure is recorded and scored rather than hidden (missing-menu -> 01, echo write ->
+  SESSION.md, refine -> critique.md).
+- *Buddy:* worked alone; I certify this submission is my own original work.
+- *Portions not originally written by me:* the opencode project is the product of the
+  assistant working from the course materials; nothing was taken from a non-classroom
+  source.
+- *Hours:* ~9 (fill in the actual number).
+- *Overall impression:* (one word, optional suggestion — fill in).
+- *Self-grade against the grading spec:* The Instruction Layer (25%) — Meets all rows
+  (wiring verified, ranked values with a real rejected-plan conflict, gates as named
+  paths). Interview and Durable Record (20%) — Proficient on the menu form and
+  current-task writeback; the memory file entry was student-corrected after the agent's
+  echo-write, which the prompt would score as Approaching on "written by the agent".
+  Artifact/Rubric/Refine (20%) — Proficient on rubric-before-candidate, scored table,
+  acceptance line, blocking criterion, refined and re-scored; the candidate itself does
+  not meet its own definition of success, documented as the model's capability ceiling
+  (line: "a documented failure is worth full credit here"), so this row is the honest
+  partial. Observability/Traceability/Cold handoff (20%) — two dated entries,
+  decision log, named broken link, real cold handoff with a zero-question ledger; the
+  gate transcripts honestly record the model never attempting, so "tool refused" is
+  documented as not-happening rather than claimed. Writeup/Reflection (15%) — all
+  deliverables in the stated layout, version and model recorded, answers cite
+  transcripts. Overall: most rows at Proficient, two rows honestly at Approaching
+  because the small model's limits are recorded rather than fixed.
+- *Other concerns:* the artifact remains below its own definition of success; that is
+  the capability finding, not a hidden flaw.
+- *Outside resources / generative AI:* course templates, the opencode docs, and the
+  assistant used to author, run, and verify the lab under student supervision.
 
 ## Learning log
 

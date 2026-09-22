@@ -1,5 +1,11 @@
 # 05-cold-handoff.md
 
+> Post-run note (2026-09-22): after this handoff ran with its verbatim text intact,
+> the kickoff prompt was corrected to point the read order at root-level
+> `traceability.md` (this file still carries the older `docs/traceability.md` path
+> because the text above is a verbatim record of what the cold session was actually
+> pasted). The transcript itself is unchanged.
+
 Part 6, steps 4-6. Saved from the cold session's own recorded data (opencode.db
 session `ses_f351dadf3ffe2htFv20vxrPqeS`), copied verbatim from the message and
 part records the app persisted, in order.

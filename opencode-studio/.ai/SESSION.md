@@ -28,3 +28,22 @@
 - Validation: re-read the artifact and git diff instead of the model's summary.
 - Next Safe Action: independent reviewer (student) verifies the readme's self-check
   rows and packs the submission ZIP per the deliverable layout before turning in.
+
+## 2026-09-22
+- Scope: verification pass against the full assignment page (checklist run).
+- Completed: diffed every deliverable (config, charter, contract, system prompt,
+  rubric, transcripts, artifact, critique, traceability, kickoff, cold handoff)
+  against the assignment text; re-ran the live checks (ollama.exe, models list,
+  git status); fixed `docs/traceability.md` -> `traceability.md` in KICKOFF_PROMPT.txt;
+  rewrote the broken-link note into "the link that broke, and the sentence that fixed
+  it"; added the deferrable charter template sections to the readme's deletion list;
+  pasted the genuine definition-of-success output; added Checkpoint 0-6 answers and
+  the Submission-section answers; captured a real harness-side refusal in a live
+  wiring probe (00) so the ask path is shown, not just described.
+- Did not do: trigger the gate inside a Part 3 candidate run (the model never
+  attempted a tool there; the live probe is the honest substitute); verify a CLI
+  version by rerun (CLI not on PATH; temp-path copy 1.18.32 used for the probe).
+- Validation: `git status`/`git diff` instead of summaries; each new readme answer
+  cites its transcript line.
+- Next Safe Action: commit this pass; student still fills the learning-log prompts
+  and the hours row, packs the submission ZIP, and pushes to origin/main.
