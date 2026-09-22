@@ -80,3 +80,6 @@ never retry in a loop.
 On unexpected state (permission refused, endpoint missing, model unavailable), stop
 and report with a located message rather than recovering autonomously. Treat a silent
 surprise as a finding, not a thing to fix.
+
+## Deletion rule
+Never run rm -rf. Ask before deleting anything.
