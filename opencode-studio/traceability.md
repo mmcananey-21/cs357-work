@@ -6,22 +6,23 @@ The required links run: commit <-> session entry <-> task <-> charter goal.
 
 1. `40ae9cf` (commit "Candidate 0: agent's first implementation") --corresponds to-->
    `.ai/SESSION.md` 2026-09-22 entry "wrote artifact/workbench_runbook.md, tagged
-   candidate-0" --records task--> template item "Part 4 Step 6: run the first
-   implementation in a work turn, then commit and tag the result (candidate-0)" in
-   START_HERE.md --links to charter goal--> "Write artifact/workbench_runbook.md to
-   spec so a reader can follow it without asking me anything" (CHARTER.md,
-   Definition of Success quote in .ai when they touch).
+   candidate-0" --records task--> `.ai/CURRENT_TASK.md` Active Subtask "write
+   `artifact/workbench_runbook.md` to satisfy every criterion in `spec.md` (all nine
+   headings, in order...)" --links to charter goal--> "Write artifact/workbench_runbook.md
+   to spec, and verify it with the closing checklist" (CHARTER.md, Definition of
+   Success).
 
 2. `1f09a9e` (commit "Part 5: re-score after refine turn") --corresponds to-->
-   `.ai/SESSION.md` entry under 2026-09-22 "agent's own attempt... produced an echo
-   of the prompt instead of an entry; corrected" --records task--> template item
-   "Part 5: score against every criterion, write critique.md" --links to charter
-   goal--> "A reader can check all of it without asking me anything" because every
-   material criterion is scored with the evidence that was run.
+   `.ai/SESSION.md` 2026-09-22 entry "scored candidate-0 (critique.md...), ran the
+   refine turn (agent_trace_2.txt)" --records task--> `.ai/CURRENT_TASK.md`
+   Completion Criteria items 2 and 4 (audience me next month; done when it renders
+   and one reader-side check passes) --links to charter goal--> "A reader can check
+   all of it without asking me anything."
 
 3. `6e78e5d` (commit "Part 5: score candidate-0") --corresponds to--> the same
-   session entry --records task--> the Part 5 scoring item --links to charter goal-->
-   "Included: traceability" (the runbook proves itself against its rubric).
+   2026-09-22 `.ai/SESSION.md` entry --records task--> `.ai/CURRENT_TASK.md`
+   Completion Criteria item 4 --links to charter goal--> the charter's "check a
+   classmate could run" definition of success.
 
 ## The named broken link
 

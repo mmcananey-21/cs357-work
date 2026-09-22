@@ -112,8 +112,11 @@ do is recorded in critique.md rather than hidden.
 - opencode.json: `*: ask`, `bash: {*: ask, git *: allow, rm *: deny}`, instructions
   name CHARTER.md and `.ai/MEMORY.md`, builder agent's prompt points at
   system_prompt.txt.
-- Two confirmation gates name real paths/commands: `build` writes and `rm *`
-  (transcripts/00-wiring-confirmed.md).
+- Two confirmation gates name real commands: AGENTS.md gate 1 names `rm`,
+  `Remove-Item`, `git clean -fd`, `git reset --hard` and gate 2 names the actual
+  files (`CHARTER.md`, `AGENTS.md`, `spec.md`, `system_prompt.txt`, `rubric.md`,
+  `rubric.json`, `.ai/`, `docs/`); opencode.json adds harness-enforced real patterns
+  `git *` (allow) and `rm *` (deny).
 - The writeup quotes an agent plan and names the value that rejected it
   (02-plan-rejected.md, rank 5 overstepping; rank 4 held it).
 - Interview: five or fewer numbered questions, lettered options, stated defaults,
