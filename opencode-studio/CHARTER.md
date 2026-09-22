@@ -15,12 +15,16 @@ governed by these files) from a blank machine to a working agent session.
 Every engineering decision should prioritize, in order:
 
 1. Correctness over speed
-2. Reproducibility over automation
-3. Readability over cleverness
+2. Readability over cleverness
+3. Securing personal information over doing the most work possible
 4. Small reversible steps over large ones
-5. Completeness over brevity
+5. Making sure nothing gets left behind or deleted over speed
 
 <!-- When two values conflict mid-task, the higher one wins, and no one needs to ask. -->
+<!-- Amended deliberately, 2026-09-22: the student replaced the template's value list
+     with this ranked list during Part 1. Value 3 and value 5 are core to this lab:
+     nothing that is personal is traded for throughput, and deletions never win over
+     speed. -->
 
 # Definition of Success
 
