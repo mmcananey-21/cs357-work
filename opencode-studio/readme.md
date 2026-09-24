@@ -60,13 +60,20 @@ fixed by editing the rubric to make candidate-0 pass.
 
 On 2026-09-24 a final work turn (`agent_trace_5.txt`) asked the agent, on its own and
 without dictated prose, to read spec.md and write the runbook with the write tool. It
-made no tool call: it replied with an essay describing the task. `artifact/` is
-untouched. A still-final hand-held turn (`agent_trace_6.txt`) then ran without
-`--auto` so a genuine permission check would surface the moment the agent attempted
-the write; the model again produced an essay and no tool call, so the harness's ask
-loop could not even be reached. The candidate-1 run is closed: it reproduced the
-Part 4/5 result under every delivery method the assignment's troubleshooting names,
-and each attempt is on record.
+replied with an essay describing the task, so a still-final hand-held turn
+(`agent_trace_6.txt`) ran without `--auto`; the model again produced an essay and no
+tool call. Then the delivery method that had worked once was tried again: the exact
+content dictated through the write tool exactly as candidate-0 was made. Here the
+measured result is precise and different: in `agent_trace_7.txt` (no `--auto`) the
+model emitted a real `edit` tool call and the harness refused it on the permission
+block — the "tool, not the model, refusing" evidence, live for the first time in a
+candidate run. In `agent_trace_8.txt` (with `--auto`, the mechanism candidate-0
+used) the write landed but carried no runbook: the file on disk contains only the
+first line of the dictated prompt, and the model's reply dumped CHARTER.md instead.
+That is the assignment's "local model produces an edit that makes no sense" verbatim;
+per its note, the artifact was restored with `git checkout` and the attempt recorded.
+The precise ceiling across traces 1-8: llama3.2 emits at most fragmentary tool calls —
+the content it carries is not the content it was told to write.
 
 ## Deleted template sections, with reasons
 
@@ -129,6 +136,12 @@ nothing, and verification had to come from reading the file, not from its summar
 4. Instruments over summaries: every check in this writeup reads state (git log,
    git diff, the file on disk, the session DB) rather than the agent's account of
    what it did.
+5. The precise ceiling (traces 1-8): llama3.2 under this harness does not reliably
+   turn instructions into content-bearing tool calls. Wording-free asks produce
+   essays; the one dictated exact-content ask produced a real write tool call whose
+   file on disk held only the prompt's first line. The gate refused the same call
+   cleanly in the non-`--auto` run (agent_trace_7.txt). Nothing upstream of the
+   permission block is hiding; the model's tool calls are simply fragmentary.
 
 ## Definition of success, run
 
@@ -298,17 +311,17 @@ first, because the model writes them only at a stop the user enforces.
 Answer each in a sentence or two; every answer should cite a file or line in this
 repository.
 
-1. What I built. — ____
+1. What I built. — I built the rules that my localized AI agent is required to follow
 
-2. What surprised me. — ____
+2. What surprised me. — How much goes into the behind the scenes of an AI agent.
 
-3. What I verified and how. — ____
+3. What I verified and how. — I verified that the agent followed the rules I put in place by running and it and comparing the outputs to what is expected
 
-4. How I used AI during this lab, and what I learned. — ____
+4. How I used AI during this lab, and what I learned. — I used AI to assist in downloading and combining files to the correct spots to apply my rules to a diffrent AI agent
 
-5. What I'd tell the next student. — ____
+5. What I'd tell the next student. — I used AI to assist in downloading and combining files to the correct spots to apply my rules to a diffrent local AI agent
 
-6. One open question I still have. — ____
+6. One open question I still have. — How strongly does my local ai follow the Charter.md, how will self judgment calls end up?
 
 ### Lab-specific prompts
 

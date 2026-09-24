@@ -71,14 +71,18 @@
 - Completed: plan turn (agent_trace_3.txt: three attempts — malformed tool-call JSON,
   an announced subagent that never launched, hallucinated generic headings), a
   spec-grounded work turn (agent_trace_4.txt), an un-dictated work turn
-  (agent_trace_5.txt), and a no-`--auto` work turn that would have surfaced a real
-  permission check (agent_trace_6.txt); readme and traces record each attempt and the
-  git status verifying artifact/ untouched.
+  (agent_trace_5.txt), a no-`--auto` work turn that would have surfaced a real
+  permission check (agent_trace_6.txt), and the one proven mechanism retried: the
+  exact-content dictation (agent_trace_7.txt no-`--auto` — the model emitted a real
+  edit tool call and the harness refused it on the permission block; agent_trace_8.txt
+  with `--auto` — the write landed but carried only the prompt's first line);
+  readme and traces record each attempt and the git status verifying artifact/
+  recovered to candidate-0.
 - Did not do: write the runbook content for the agent (the assignment gives the
   artifact to the agent, not the student); edit rubric.md or spec.md to make the
   candidate pass (goalpost-moving); tag a candidate-1 that never landed.
 - Validation: git status --short after each run; artifact/workbench_runbook.md
-  unchanged (still candidate-0, dated 9/22).
+  restored with git checkout after trace 8.
 - Next Safe Action: student answers the learning-log, hours, impression, and
   certification prompts with their own words; I paste them verbatim, then commit,
   package the ZIP, and push.

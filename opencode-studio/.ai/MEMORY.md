@@ -14,10 +14,11 @@ had to be corrected). The opencode gates that work: `rm *` denied (Part 3); perm
 asks before every non-git command.
 
 ## 2026-09-24
-A candidate-1 re-run (agent_trace_3/4/5.txt) retested the capability ceiling under
-the assignment's own troubleshooting ("smaller, more specific instruction"). Three
-plan attempts and two work turns all failed the same way: the model essayed about
-the task instead of calling a tool, so artifact/workbench_runbook.md is still the
-candidate-0 outline. The finding is unchanged: under llama3.2 this harness gets
-essays, not implementations. Keep spec.md's 900-1600 word contract; do not edit the
-spec or rubric to make a candidate pass.
+A candidate-1 re-run (agent_trace_3 through 8.txt) retested the capability ceiling
+under the assignment's own troubleshooting ("smaller, more specific instruction").
+Un-dictated asks produced essays (traces 3-6). The one dictated exact-content ask
+produced a real write tool call: refused by the permission block without --auto
+(trace 7), and landing with --auto but carrying only the prompt's first line
+(trace 8) — restored with git checkout. Precise ceiling: llama3.2 emits at most
+fragmentary tool calls; content-bearing writes do not survive. spec.md's 900-1600
+word contract stands; do not edit the spec or rubric to make a candidate pass.

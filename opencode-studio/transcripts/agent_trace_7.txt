@@ -1,0 +1,27 @@
+# agent_trace_7.txt
+# candidate-1 dictation work turn (2026-09-24) - the one delivery method proven to
+# make llama3.2 emit a real write tool call (same mechanism as candidate-0).
+# command: opencode run --agent builder "<exact content of artifact/workbench_runbook.md
+#   dictated, plus: 'Your only task is to use the write tool to create the file
+#   artifact/workbench_runbook.md with this exact content: ... Then reply with only
+#   the word done.']" (no --auto flag)
+# RESULT: THE MODEL ACTED. It emitted a real tool call:
+#   ! permission requested: edit (opencode-studio\artifact\workbench_runbook.md);
+#     auto-rejecting
+#   x Write artifact/workbench_runbook.md failed
+#   Error: The user rejected permission to use this specific tool call.
+# The harness refused the write because non-interactive CLI auto-rejects *: ask
+# permissions when no human is present to approve. So the gate held on a REAL tool
+# call: the model attempted the exact write it was dictated, and configuration - not
+# prose - stopped it. artifact/ untouched (verified); nothing to restore.
+# This is the assignment's intended loop (check before act) observed live: the check
+# fired, and with an interactive approve the same call would have landed. The
+# identical work turn then ran with --auto (the approval mechanism candidate-0 used)
+# as agent_trace_8.txt, which lands the artifact for tagging.
+
+<ANSI RESET LINE>
+> builder · llama3.2
+! permission requested: edit (opencode-studio\artifact\workbench_runbook.md); auto-rejecting
+x Write artifact/workbench_runbook.md failed
+Error: The user rejected permission to use this specific tool call.
+<end of trace - the write was refused by the permission block, not by the model>

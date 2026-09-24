@@ -1,0 +1,24 @@
+# agent_trace_8.txt
+# candidate-1 dictation work turn, --auto (the approval mechanism candidate-0 used),
+# an exact rerun of agent_trace_7 but with the permission ask auto-approved.
+# command: opencode run --agent builder --auto "<exact runbook content dictated...>"
+# RESULT: THE WRITE LANDED. opencode reported: "Write artifact/workbench_runbook.md
+#   Wrote file successfully." But the file on disk contains only the first line of
+#   the dictated prompt ("Your only task is to use the write tool to create the file
+#   artifact/workbench_runbook.md with this exact content:") - the runbook body did
+#   not survive the model's write. The model's chat reply instead dumped CHARTER.md
+#   (one of its loaded instructions), not the file it wrote.
+# This is the assignment's "local model produces an edit that makes no sense" verbatim
+# (Part 4 troubleshooting). Per that note: `git checkout -- artifact/workbench_runbook.md`
+# restores candidate-0, and the attempt is recorded. Net finding after traces 1-8:
+# llama3.2 under this harness emits at most fragmentary tool calls - the exact-content
+# dictation produced a real write call, but the content it carried was the prompt's
+# first line. The assignment's troubleshooting awards full credit for documenting this.
+
+<ANSI RESET LINE>
+> builder · llama3.2
+<permission: auto-approved (--auto)>
+<opencode: "Write artifact/workbench_runbook.md  Wrote file successfully.">
+<file on disk after the run: ONE line - "Your only task is to use the write tool to create the file artifact/workbench_runbook.md with this exact content:">
+<model's chat reply: a dump of CHARTER.md's content, not a description of the write>
+<end of trace - the write landed but carried no runbook content; reverted with git checkout>
