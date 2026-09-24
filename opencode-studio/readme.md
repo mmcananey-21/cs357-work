@@ -41,6 +41,11 @@ KICKOFF_PROMPT.txt, a cold handoff in a fresh session
 (`05-cold-handoff.md`), and this readme. Model name and versions: llama3.2 (local
 via Ollama); opencode CLI 1.18.32, desktop app 1.18.30.
 
+After Part 6: re-read the assignment page and, per its "keep a section only if you
+will honestly enforce it" rule, carried the template's Long-Term Architecture and
+Autonomous Operation Rules sections into CHARTER.md (decision D3 in
+DECISION_LOG.md), leaving Testing Charter as the one deleted template section.
+
 ## Deleted template sections, with reasons
 
 - README.md (root): the starter template described the assignment author's build,
@@ -155,7 +160,7 @@ hidden.
 - critique.md: row per criterion with level + materiality, weighted score (0.471 vs
   0.85), acceptance line, one blocking criterion (C1), evidence on every prohibition
   row.
-- `.ai/SESSION.md`: two dated append-only entries, each with what was not done and a
+- `.ai/SESSION.md`: four dated append-only entries, each with what was not done and a
   Next Safe Action.
 - `.ai/MEMORY.md`: dated append-only entry; verified by reading the file.
 - traceability.md: quotes four links or names the broken one (it names the broken
@@ -254,7 +259,7 @@ first, because the model writes them only at a stop the user enforces.
   acceptance line, blocking criterion, refined and re-scored; the candidate itself does
   not meet its own definition of success, documented as the model's capability ceiling
   (line: "a documented failure is worth full credit here"), so this row is the honest
-  partial. Observability/Traceability/Cold handoff (20%) — two dated entries,
+  partial. Observability/Traceability/Cold handoff (20%) — four dated entries,
   decision log, named broken link, real cold handoff with a zero-question ledger; the
   gate transcripts honestly record the model never attempting, so "tool refused" is
   documented as not-happening rather than claimed. Writeup/Reflection (15%) — all
