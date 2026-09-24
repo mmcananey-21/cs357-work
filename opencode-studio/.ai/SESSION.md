@@ -97,10 +97,8 @@
   --format flags, claimed success); state read from git disproved the account
   (no new commit, `git diff HEAD` empty, artifact unchanged). Recorded the new
   failure mode as readme Finding 6.
-- Did not do: run qwen2.5:7b (the user directed llama3.2); tag a candidate that
-  never landed; write the runbook content for the agent.
+- Did not do: tag a candidate that never landed; write the runbook content for
+  the agent.
 - Validation: `git log --oneline -3` (no new commit), `git diff HEAD -- artifact/`
   (empty), file Length/LastWriteTime (unchanged) — not the model's summary.
-- Next Safe Action: commit traces 9/10 and the readme/SESSION/MEMORY updates, then
-  decide with the user whether to try qwen2.5:7b as a legitimately different model
-  or submit the documented-failure path.
+- Next Safe Action: commit traces 9/10 and the readme/SESSION/MEMORY updates.

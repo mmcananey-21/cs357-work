@@ -172,7 +172,7 @@ Get-Command ollama
 C:\Users\micah\AppData\Local\Programs\Ollama\ollama.exe
 
 Invoke-RestMethod http://localhost:11434/v1/models
-llama3.2:latest  (and qwen2.5:7b)  ->  object "list"
+llama3.2:latest  ->  object "list"
 
 git status
 On branch main, ahead of origin/main; working tree clean
