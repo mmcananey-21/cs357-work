@@ -47,3 +47,21 @@
   cites its transcript line.
 - Next Safe Action: commit this pass; student still fills the learning-log prompts
   and the hours row, packs the submission ZIP, and pushes to origin/main.
+
+## 2026-09-22
+- Scope: carry the template's Long-Term Architecture and Autonomous Operation Rules
+  into the charter after re-reading the assignment page (Step 5 allows keeping any
+  optional section that is honestly enforced).
+- Completed: added both sections to CHARTER.md with the enforcement points named
+  (opencode.json gates, append-only memory, escalation), updated readme's deleted/
+  carried lists and self-check, and recorded the choice as D3 in DECISION_LOG.md
+  with the rejected alternative (delete all three).
+- Did not do: carry Testing Charter (still deleted, reason stands); touch any
+  transcript or the artifact.
+- Validation: re-read the assignment page's Step 5 wording and the rubric row that
+  scores "every deleted template section listed with a one-line reason"; verified
+  each rule carried into the charter is one AGENTS.md or opencode.json already
+  enforces.
+- Next Safe Action: student fills the readme learning log and hours, then packages
+  and pushes; the charter amendment is deliberate, so no further charter edits this
+  session.

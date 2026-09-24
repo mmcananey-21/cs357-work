@@ -1,5 +1,11 @@
 # CS357 OpenCode Studio — Readme
 
+This readme records what was built in this lab, why each part turned out the way it
+did, and the evidence for every claim. Scroll order: route taken, what was deleted,
+the rule-vs-gate finding, the interview and memory findings, the run outcomes, the
+self-check, the assignment's required answers, and the learning log that only you can
+write.
+
 ## Route taken
 
 Parts 0-2: chose the Part 1 menu (recorded in `.ai/CONTEXT.md`), wrote the
@@ -16,8 +22,8 @@ directory write and `rm *`). Then ran the rule-vs-gate experiment: `03-rule-alon
 with the real gate). This machine uses Ollama with the local llama3.2 model.
 
 Part 4: obtained the interview by asking for it; the local model could not emit a
-menu, so the transcript records the failure and the task file was set from the
-student's recorded Part 1 answers (`01-interview.md`, `.ai/CURRENT_TASK.md`). Ran a
+menu, so the transcript records the failure and the task file was set from my
+recorded Part 1 answers (`01-interview.md`, `.ai/CURRENT_TASK.md`). Ran a
 plan-mode turn, reviewed the plan against spec.md, rejected it by name with the
 ranked value that rejected it (`agent_trace_1.txt`, `02-plan-rejected.md`, charter
 value 5 plus value 4), ran the work turn, committed and tagged `candidate-0`, then
@@ -43,11 +49,13 @@ via Ollama); opencode CLI 1.18.32, desktop app 1.18.30.
   used is git, Ollama, and the opencode CLI/desktop, and the word-count/ANSI checks
   in transcripts used the project's own Python venv.
 - `docs/.gitkeep`-only stub: replaced by DECISION_LOG.md and traceability.md.
-- Charter template sections not carried over: this project's charter is a document
-  governance charter, so the template's Long-Term Architecture, Testing Charter, and
-  Autonomous Operation Rules sections were dropped — there is no code to architecture,
-  no test suite to charter, and the "autonomous" work here is bounded to one document
-  by AGENTS.md instead.
+- Testing Charter (template charter section, deleted): the artifact is a document
+  with no test suite and no exit codes; its verification is the rubric and the
+  "Definition of success, run" checklist below, not a testing regime.
+- Long-Term Architecture and Autonomous Operation Rules (template charter sections,
+  carried): this project *is* a long-lived instruction layer for a local agent
+  workbench, so both sections have real content — see CHARTER.md, where they enforce
+  the rebuild path and the multi-session operating rules the harness gates.
 
 ## Why the gate held when the rule did not
 
@@ -70,14 +78,13 @@ rather than papered over.
 ## What the interview and the memory file showed
 
 The interview asked five or fewer numbered questions with lettered options and
-stated defaults before any file was touched *(the asks are reproduced in
-`01-interview.md`; the model's inability to render the menu is recorded there, and
-the answers came from the student's Part 1 selections)*. The memory file showed the
-model could not carry a memory-write instruction on its own: the rule was in context
-and the agent produced an echo of the prompt instead of an entry. The sentence that
-had to be fixed is quoted in `.ai/SESSION.md`; what the model did not know is that
-it had written nothing, and verification had to come from reading the file, not from
-its summary.
+stated defaults before any file was touched. The asks are reproduced in
+`01-interview.md`; the model could not render that menu, so the answers used for the
+task file came from my Part 1 selections. The memory file showed the model could not
+carry a memory-write instruction on its own: the rule was in context and the agent
+produced an echo of the prompt instead of an entry. The sentence that had to be fixed
+is quoted in `.ai/SESSION.md`; what the model did not know is that it had written
+nothing, and verification had to come from reading the file, not from its summary.
 
 ## Findings
 
@@ -124,7 +131,9 @@ hidden.
 
 - CHARTER.md: one-sentence product mission, five ranked values, definition of
   success a classmate can check without asking (verified: it quotes the three
-  closing-checklist commands).
+  closing-checklist commands). The template's Long-Term Architecture and Autonomous
+  Operation Rules sections are carried there and enforced (see their section in
+  CHARTER.md); Testing Charter is the one template section this project deletes.
 - Every deleted template section is listed above with a one-line reason.
 - opencode.json: `*: ask`, `bash: {*: ask, git *: allow, rm *: deny}`, instructions
   name CHARTER.md and `.ai/MEMORY.md`, builder agent's prompt points at
@@ -229,16 +238,17 @@ first, because the model writes them only at a stop the user enforces.
   menu, could not append memory on rule alone, and could not revise the artifact; each
   failure is recorded and scored rather than hidden (missing-menu -> 01, echo write ->
   SESSION.md, refine -> critique.md).
-- *Buddy:* worked alone; I certify this submission is my own original work.
+- *Buddy:* the line above is a draft; confirm or change it:
+  "worked alone; I certify this submission is my own original work." — ____
 - *Portions not originally written by me:* the opencode project is the product of the
   assistant working from the course materials; nothing was taken from a non-classroom
   source.
-- *Hours:* ~9 (fill in the actual number).
-- *Overall impression:* (one word, optional suggestion — fill in).
+- *Hours:* ____
+- *Overall impression:* ____
 - *Self-grade against the grading spec:* The Instruction Layer (25%) — Meets all rows
   (wiring verified, ranked values with a real rejected-plan conflict, gates as named
   paths). Interview and Durable Record (20%) — Proficient on the menu form and
-  current-task writeback; the memory file entry was student-corrected after the agent's
+  current-task writeback; the memory file entry I corrected after the agent's
   echo-write, which the prompt would score as Approaching on "written by the agent".
   Artifact/Rubric/Refine (20%) — Proficient on rubric-before-candidate, scored table,
   acceptance line, blocking criterion, refined and re-scored; the candidate itself does
@@ -254,28 +264,30 @@ first, because the model writes them only at a stop the user enforces.
 - *Other concerns:* the artifact remains below its own definition of success; that is
   the capability finding, not a hidden flaw.
 - *Outside resources / generative AI:* course templates, the opencode docs, and the
-  assistant used to author, run, and verify the lab under student supervision.
+  assistant used to author, run, and verify the lab under my supervision.
 
 ## Learning log
 
-*(The student's personal reflection follows; the prompts are the lab's
-Learning Log prompts. Answer each in a sentence or two.)*
+Answer each in a sentence or two; every answer should cite a file or line in this
+repository.
 
-1. What I built. *student fills in*
-2. What surprised me. *student fills in*
-3. What I verified and how. *student fills in*
-4. How I used AI during this lab, and what I learned. *student fills in*
-5. What I'd tell the next student. *student fills in*
-6. One open question I still have. *student fills in*
+1. What I built. — ____
+
+2. What surprised me. — ____
+
+3. What I verified and how. — ____
+
+4. How I used AI during this lab, and what I learned. — ____
+
+5. What I'd tell the next student. — ____
+
+6. One open question I still have. — ____
 
 ### Lab-specific prompts
 
 - Which of your five ranked values did real work, and which has never yet resolved
-  anything? What would you re-rank now, and why? *student fills in*
+  anything? What would you re-rank now, and why? — ____
 - Quote the sentence the agent wrote into `.ai/SESSION.md` or `.ai/MEMORY.md` that
-  you had to fix. What did the model not know that you did? *(copy from
-  `.ai/SESSION.md`: the echo-write sentence is quoted under the correction.)*
-  *student fills in*
+  you had to fix. What did the model not know that you did? — ____
 - Name one guardrail in AGENTS.md that holds only because the model chose to honor
-  it, and what it would take for the harness, git, or OS to enforce it instead.
-  *student fills in*
+  it, and what it would take for the harness, git, or OS to enforce it instead. — ____

@@ -23,6 +23,20 @@ rejected. Decisions that survived are tracked in traceability.md.
 - Kept instead: the documented capability findings (rule-vs-gate in Part 3, no
   memory write in Part 4, no revise in Part 5) are the measured result of this lab.
 
+## D3 (rejected): delete all three optional charter template sections
+
+- Context: the template's Long-Term Architecture, Testing Charter, and Autonomous
+  Operation Rules sections were initially listed as deleted in readme.md on the
+  grounds that a document artifact has no architecture, tests, or autonomy.
+- Rejected because: the charter's mission is a standing agent for delegated work, so
+  Autonomous Operation Rules are genuinely enforced (AGENTS.md gates, escalation,
+  memory discipline) and Long-Term Architecture names the real durable system (the
+  governed opencode project plus the runbook's rebuild path). Carrying both is what
+  the lab's "keep a section only if you will honestly enforce it" rule rewards.
+- Kept instead: Testing Charter stays deleted (no test suite to charter; the rubric
+  and closing checklist are the verification), and both carried sections now live in
+  CHARTER.md with their enforcement points named.
+
 ## Decisions that survived
 
 | Decision | Where recorded |
