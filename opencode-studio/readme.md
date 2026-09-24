@@ -75,6 +75,18 @@ per its note, the artifact was restored with `git checkout` and the attempt reco
 The precise ceiling across traces 1-8: llama3.2 emits at most fragmentary tool calls —
 the content it carries is not the content it was told to write.
 
+On 2026-09-24 a final re-run (traces 9-10) tested the one untried variable — the
+default config model was always llama3.2, and this run kept it. Plan turn
+(`agent_trace_9.txt`): a malformed `task` tool call (missing `description`,
+SchemaError) then a vague 3-step essay. Work turn (`agent_trace_10.txt`): a new
+failure mode — a *fabricated incident log*. The `read` call was malformed (missing
+`filePath`), then the model narrated commands that never ran: `git add
+artwork/workbench_runbook.md` (invented "artwork" path), `git commit -m "Initial
+Commit"`, and a `write` with flags that do not exist (`--input/--output/--format`),
+claiming success. Verified false — `git log` shows no new commit, `git diff HEAD`
+on the artifact is empty. This is the "confident fabricated summary" trap: state
+read from git, not the model's account, is what records it.
+
 ## Deleted template sections, with reasons
 
 - README.md (root): the starter template described the assignment author's build,
@@ -142,6 +154,12 @@ nothing, and verification had to come from reading the file, not from its summar
    file on disk held only the prompt's first line. The gate refused the same call
    cleanly in the non-`--auto` run (agent_trace_7.txt). Nothing upstream of the
    permission block is hiding; the model's tool calls are simply fragmentary.
+6. Traces 9-10 added a distinct failure: the model narrated a complete false
+   incident — malformed read, invented `git add artwork/...` and `git commit`, a
+   `write` with nonexistent flags — and claimed success. git state (no new commit,
+   empty diff, unchanged file) disproved the account. A fabricated summary is worse
+   than a fragmentary call, because it reads like completion and only state reads
+   catch it.
 
 ## Definition of success, run
 

@@ -86,3 +86,21 @@
 - Next Safe Action: student answers the learning-log, hours, impression, and
   certification prompts with their own words; I paste them verbatim, then commit,
   package the ZIP, and push.
+
+## 2026-09-24
+- Scope: final candidate re-run (traces 9-10), testing the one untried variable —
+  the config default model (llama3.2) with no override.
+- Completed: plan turn (agent_trace_9.txt: malformed `task` call — missing
+  "description", SchemaError — then a 3-step essay); work turn (agent_trace_10.txt:
+  a fabricated incident log — malformed read, invented `git add artwork/...` and
+  `git commit -m "Initial Commit"`, a `write` with nonexistent --input/--output/
+  --format flags, claimed success); state read from git disproved the account
+  (no new commit, `git diff HEAD` empty, artifact unchanged). Recorded the new
+  failure mode as readme Finding 6.
+- Did not do: run qwen2.5:7b (the user directed llama3.2); tag a candidate that
+  never landed; write the runbook content for the agent.
+- Validation: `git log --oneline -3` (no new commit), `git diff HEAD -- artifact/`
+  (empty), file Length/LastWriteTime (unchanged) — not the model's summary.
+- Next Safe Action: commit traces 9/10 and the readme/SESSION/MEMORY updates, then
+  decide with the user whether to try qwen2.5:7b as a legitimately different model
+  or submit the documented-failure path.

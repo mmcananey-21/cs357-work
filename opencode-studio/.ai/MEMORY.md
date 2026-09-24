@@ -22,3 +22,13 @@ produced a real write tool call: refused by the permission block without --auto
 (trace 8) — restored with git checkout. Precise ceiling: llama3.2 emits at most
 fragmentary tool calls; content-bearing writes do not survive. spec.md's 900-1600
 word contract stands; do not edit the spec or rubric to make a candidate pass.
+
+## 2026-09-24
+Final re-run (agent_trace_9, 10.txt) on the config default model (llama3.2, no
+override) added a distinct failure: a fabricated incident log. Plan turn = malformed
+`task` call (missing "description") then an essay. Work turn = malformed read, then
+narrated `git add artwork/workbench_runbook.md` (invented "artwork" path), `git
+commit -m "Initial Commit"`, and a `write` with nonexistent --input/--output/--format
+flags, claiming success. All of it false: git log shows no commit, git diff HEAD on
+the artifact is empty, the file is unchanged. Lesson preserved: check git state, not
+the agent's summary.
