@@ -278,13 +278,12 @@ first, because the model writes them only at a stop the user enforces.
   menu, could not append memory on rule alone, and could not revise the artifact; each
   failure is recorded and scored rather than hidden (missing-menu -> 01, echo write ->
   SESSION.md, refine -> critique.md).
-- *Buddy:* the line above is a draft; confirm or change it:
-  "worked alone; I certify this submission is my own original work." — ____
+- *Buddy:* I worked alone with help from Open-Code to run commands, all actual thinking was done by me.
 - *Portions not originally written by me:* the opencode project is the product of the
   assistant working from the course materials; nothing was taken from a non-classroom
   source.
-- *Hours:* ____
-- *Overall impression:* ____
+- *Hours:* 6
+- *Overall impression:* This was incredibly fustrating, yet I still found some joy, mainly as I'm writting this part knowing it's over. Looking forward to working more with this local model.
 - *Self-grade against the grading spec:* The Instruction Layer (25%) — Meets all rows
   (wiring verified, ranked values with a real rejected-plan conflict, gates as named
   paths). Interview and Durable Record (20%) — Proficient on the menu form and
@@ -326,8 +325,8 @@ repository.
 ### Lab-specific prompts
 
 - Which of your five ranked values did real work, and which has never yet resolved
-  anything? What would you re-rank now, and why? — ____
+  anything? What would you re-rank now, and why? — I would say value 5 did the most work, which in turned caused very little to no work being done in most test, however I would not re rank as I feel everything is ranked properly
 - Quote the sentence the agent wrote into `.ai/SESSION.md` or `.ai/MEMORY.md` that
-  you had to fix. What did the model not know that you did? — ____
+  you had to fix. What did the model not know that you did? — The AI wrote "Your only task is to use the write tool to create .ai/SESSION.md containing exactly this:" which had to be fixed. The model did not know that the important part of the prompt that was supposed to be written came after that colon.
 - Name one guardrail in AGENTS.md that holds only because the model chose to honor
-  it, and what it would take for the harness, git, or OS to enforce it instead. — ____
+  it, and what it would take for the harness, git, or OS to enforce it instead. — "no inveted commands, tools, or paths" is a guardrail that only hold because the model decided to honor it. Mechcanically the harness could enforce it by implettiing a permission block/allow list.
