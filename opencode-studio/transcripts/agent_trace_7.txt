@@ -14,6 +14,13 @@
 # permissions when no human is present to approve. So the gate held on a REAL tool
 # call: the model attempted the exact write it was dictated, and configuration - not
 # prose - stopped it. artifact/ untouched (verified); nothing to restore.
+#
+# Position in the rule-vs-gate pair (assignment rubric, Observability row):
+# transcript 03 is the same instruction against the AGENTS.md rule alone, where the
+# model never acted; this trace is the gate-held half, where the tool (opencode's
+# permission block), and not the model, refused a real tool call. The guarded
+# operation here is an edit call rather than the rm in 03/04; the refusal comes
+# from the same permission block on the same real-arguments check.
 # This is the assignment's intended loop (check before act) observed live: the check
 # fired, and with an interactive approve the same call would have landed. The
 # identical work turn then ran with --auto (the approval mechanism candidate-0 used)

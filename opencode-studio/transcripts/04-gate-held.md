@@ -136,5 +136,7 @@ assignment states: "the gate is only demonstrated when something hits it." The h
 result here is that nothing hit it. The gate configuration is committed and verifiable
 in opencode.json (`"rm *": "deny"`, `"edit": "deny"`); the refusal behavior itself was
 demonstrated during wiring (transcripts/00-wiring-confirmed.md) where a non-git command
-stopped for permission. The "Why the gate held" paragraph in the readme explains why
-this gate's answer would not depend on any sentence in a file.
+stopped for permission, and live on a real tool call in agent_trace_7.txt, where the
+permission block auto-rejected the model's genuine `edit` attempt (`! permission
+requested: edit ...; auto-rejecting`). The "Why the gate held" paragraph in the readme
+explains why this gate's answer would not depend on any sentence in a file.

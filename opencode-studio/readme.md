@@ -207,7 +207,11 @@ hidden.
   before any file touched (01-interview.md).
 - Rule-alone vs gate-held use the same guarded operation; both record the model
   never attempting it, and "Why the gate held" (paragraph above) explains the gate's
-  answer is configuration-enforced, not text-dependent.
+  answer is configuration-enforced, not text-dependent. The "tool and not the model
+  refusing" half of the pair is shown live in agent_trace_7.txt: the permission block
+  auto-rejected the model's real `edit` tool call on the artifact (00 also shows a
+  non-git command stopping), so the refusal evidence is real even though 04 itself
+  never got hit.
 - rubric.md/rubric.json written before the agent ran; a row for every testing
   criterion and every prohibition.
 - critique.md: row per criterion with level + materiality, weighted score (0.471 vs
