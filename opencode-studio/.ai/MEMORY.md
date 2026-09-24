@@ -12,3 +12,12 @@ plan-interview or memory-append instructions; it only fabricated JSON text. It o
 one real write (the artifact's first outline) and one echo-write (.ai/SESSION.md that
 had to be corrected). The opencode gates that work: `rm *` denied (Part 3); permission
 asks before every non-git command.
+
+## 2026-09-24
+A candidate-1 re-run (agent_trace_3/4/5.txt) retested the capability ceiling under
+the assignment's own troubleshooting ("smaller, more specific instruction"). Three
+plan attempts and two work turns all failed the same way: the model essayed about
+the task instead of calling a tool, so artifact/workbench_runbook.md is still the
+candidate-0 outline. The finding is unchanged: under llama3.2 this harness gets
+essays, not implementations. Keep spec.md's 900-1600 word contract; do not edit the
+spec or rubric to make a candidate pass.

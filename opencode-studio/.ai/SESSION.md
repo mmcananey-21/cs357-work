@@ -65,3 +65,20 @@
 - Next Safe Action: student fills the readme learning log and hours, then packages
   and pushes; the charter amendment is deliberate, so no further charter edits this
   session.
+
+## 2026-09-24
+- Scope: candidate-1 re-run, an honest retest of the Part 4/5 capability finding.
+- Completed: plan turn (agent_trace_3.txt: three attempts — malformed tool-call JSON,
+  an announced subagent that never launched, hallucinated generic headings), a
+  spec-grounded work turn (agent_trace_4.txt), an un-dictated work turn
+  (agent_trace_5.txt), and a no-`--auto` work turn that would have surfaced a real
+  permission check (agent_trace_6.txt); readme and traces record each attempt and the
+  git status verifying artifact/ untouched.
+- Did not do: write the runbook content for the agent (the assignment gives the
+  artifact to the agent, not the student); edit rubric.md or spec.md to make the
+  candidate pass (goalpost-moving); tag a candidate-1 that never landed.
+- Validation: git status --short after each run; artifact/workbench_runbook.md
+  unchanged (still candidate-0, dated 9/22).
+- Next Safe Action: student answers the learning-log, hours, impression, and
+  certification prompts with their own words; I paste them verbatim, then commit,
+  package the ZIP, and push.

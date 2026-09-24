@@ -46,6 +46,28 @@ will honestly enforce it" rule, carried the template's Long-Term Architecture an
 Autonomous Operation Rules sections into CHARTER.md (decision D3 in
 DECISION_LOG.md), leaving Testing Charter as the one deleted template section.
 
+After Part 6 (2026-09-24), second attempt: re-scoped a `candidate-1` run to test
+whether a "smaller, more specific instruction" (the assignment's own answer to a
+nonsensical local-model edit) could beat the Part 5 result. Plan turn
+(`agent_trace_3.txt`): three attempts — malformed tool-call JSON, an announced
+subagent that never launched, and hallucinated generic headings (Overview /
+Installation / License) that are not in spec.md. Work turn (`agent_trace_4.txt`)
+handed the model spec.md's real nine headings plus the length/audience/honesty
+constraints: the model replied with a summary of its own tool documentation and
+wrote no file. `git status` after: `artifact/` untouched, nothing to tag. The
+measured ceiling is unchanged; it is recorded here and in `critique.md` rather than
+fixed by editing the rubric to make candidate-0 pass.
+
+On 2026-09-24 a final work turn (`agent_trace_5.txt`) asked the agent, on its own and
+without dictated prose, to read spec.md and write the runbook with the write tool. It
+made no tool call: it replied with an essay describing the task. `artifact/` is
+untouched. A still-final hand-held turn (`agent_trace_6.txt`) then ran without
+`--auto` so a genuine permission check would surface the moment the agent attempted
+the write; the model again produced an essay and no tool call, so the harness's ask
+loop could not even be reached. The candidate-1 run is closed: it reproduced the
+Part 4/5 result under every delivery method the assignment's troubleshooting names,
+and each attempt is on record.
+
 ## Deleted template sections, with reasons
 
 - README.md (root): the starter template described the assignment author's build,
