@@ -1,5 +1,8 @@
 # CS357 OpenCode Studio — Readme
 
+Model: `ollama/llama3.2` (local, via Ollama). opencode CLI v1.18.30. Routing:
+document artifact, per `.ai/CONTEXT.md`.
+
 This readme covers the files set up in parts 0–4, the rule-vs-gate experiment, the live interview, and the honest results of every run. It ends with the assignment's answers and my learning log.
 
 ## Route taken

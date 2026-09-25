@@ -1,7 +1,7 @@
 # Critique Document
 
 - Agent, model, and opencode version: agent `builder`; model llama3.2 (local via
-  Ollama); opencode v1.18.32 (CLI).
+  Ollama); opencode v1.18.30 (CLI).
 - Candidate scored: the first implementation, saved before any revision
   (git tag `candidate-0`, commit 40ae9cf).
 - Reviewer and date: Micah (via the project assistant), 2026-09-22.
