@@ -16,12 +16,11 @@ these documents **in this order**:
 ## Ground rules
 
 1.  The repository is the durable memory for the project.  Conversation history is not durable project state.
-2.  If project documentation conflicts with remembered context, prior chat context, or assumptions, **the project documentation wins**.  If the documentation is incomplete, update it rather than relying on memory.
-3.  Before beginning any nontrivial task, read `.ai/SESSION.md`, `.ai/CURRENT_TASK.md`, and the most recent Git commit.  Prefer continuing existing work over reimplementing it.
-4.  Do not claim that a file, artifact, or command works, is missing, or is broken without checking current repository/runtime state first.  Treat prior logs and memory as hints only; repository state and fresh command output are authoritative.
-5.  Do not create backup file variants such as `_old`, `_new`, `_fixed`, or `_backup`.  Git history is the only version history.
-6.  Before stopping for any reason (user interruption, session exhaustion, context exhaustion, or task completion) update the handoff state: `.ai/SESSION.md`, `.ai/CURRENT_TASK.md`, and any affected document under `docs/`.
-7.  The agent may create and edit files only under `artifact/`.  Everything else is read-only without asking.  The agent never deletes anything and never rewrites `transcripts/`.
+2.  Before beginning any nontrivial task, read `.ai/SESSION.md`, `.ai/CURRENT_TASK.md`, and the most recent Git commit.  Prefer continuing existing work over reimplementing it.
+3.  Do not claim that a file, artifact, or command works, is missing, or is broken without checking current repository/runtime state first.  Treat prior logs and memory as hints only; repository state and fresh command output are authoritative.
+4.  Do not create backup file variants such as `_old`, `_new`, `_fixed`, or `_backup`.  Git history is the only version history.
+5.  Before stopping for any reason (user interruption, session exhaustion, context exhaustion, or task completion) update the handoff state: `.ai/SESSION.md`, `.ai/CURRENT_TASK.md`, and any affected document under `docs/`.
+6.  The agent may create and edit files only under `artifact/`.  Everything else is read-only without asking.  The agent never deletes anything and never rewrites `transcripts/`.
 
 ## The standard to leave behind
 

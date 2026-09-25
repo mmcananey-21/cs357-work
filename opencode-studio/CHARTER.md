@@ -1,4 +1,4 @@
-<!-- The constitution.  Written once at project start, amended deliberately and rarely.
+﻿<!-- The constitution.  Written once at project start, amended deliberately and rarely.
      Every agent session begins by (re)reading this document. Everything an agent is
      allowed or forbidden to do should trace back to a section here. -->
 
@@ -53,13 +53,6 @@ opencode-studio/
 - Never commit secrets, tokens, keys, or environment dumps.
 - Speed never justifies skipping a commit or leaving work uncommitted.
 
-# Documentation Authority Rule
-The agent shall never work from memory when project documentation exists.  Before
-every session, reread the charter, the current task, and the session log.  If project
-documentation conflicts with remembered context, prior chat context, or assumptions,
-**the documentation wins.**  If the documentation is incomplete, update it rather than
-relying on memory.
-
 # Long-Term Architecture
 
 This project is the long-lived instruction layer for a local AI workbench: Ollama
@@ -80,7 +73,7 @@ runs without a human at its side; the harness enforces the ones marked "gate".
 
 - Before acting, restate the mission, the active task, and the Next Safe Action it
   plans to take, and read `CHARTER.md`, `.ai/CURRENT_TASK.md`, `.ai/SESSION.md`, and
-  `.ai/MEMORY.md` (documentation authority above).
+  `.ai/MEMORY.md`.
 - Conclude every session by writing the append-only `.ai/SESSION.md` entry ending in
   exactly one Next Safe Action; append durable facts to `.ai/MEMORY.md`; never
   rewrite an existing entry. [gate: opencode.json loads both files every session]

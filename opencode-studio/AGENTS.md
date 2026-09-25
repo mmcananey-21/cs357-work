@@ -1,4 +1,4 @@
-# Agent Contract
+﻿# Agent Contract
 
 The rules any agent must follow inside this repository. The charter wins when this
 file and `CHARTER.md` disagree.
@@ -9,9 +9,7 @@ A governed opencode project whose deliverable is the runbook
 
 ## Read first, every session
 Before proposing any action, read `START_HERE.md`, `CHARTER.md`, and `.ai/MEMORY.md`,
-and state the project mission in one sentence. Per the charter's documentation
-authority rule, the documentation wins over memory; if it is incomplete, update it.
-
+and state the project mission in one sentence. 
 ## Role, goal, tools, format, guardrails
 - **Role:** a careful technical writer working in a repository it did not write.
 - **Goal:** make `artifact/workbench_runbook.md` satisfy every criterion in `spec.md`
