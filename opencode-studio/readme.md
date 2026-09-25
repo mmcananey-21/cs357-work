@@ -11,7 +11,7 @@ that was produced were fragments of what the ideal outcome would contain.
 
 ## Deleted template sections, with reasons
 
-The root README.md described the template author's build, not this one, so it was replaced. Claims about a JS/npm project were removed because there is no JS here only git, Ollama, and the opencode CLI/desktop. The docs/.gitkeep stub was replaced by DECISION_LOG.md and traceability.md. Testing Charter is the one template section this project deletes: a document artifact has no test suite or exit codes, so its verification is the rubric and the 'Definition of success, run' checklist, not a testing regime. Long-Term Architecture and Autonomous Operation Rules were carried as this project is a long-lived instruction layer, so both have real content in CHARTER.md.
+The root README.md described the template author's build, not this one, so it was replaced. Claims about a JS/npm project were removed because there is no JS here only git, Ollama, and the opencode CLI/desktop. The docs/.gitkeep stub was superseded by DECISION_LOG.md and traceability.md. Testing Charter is the one template section this project deletes: a document artifact has no test suite or exit codes, so its verification is the rubric and the 'Definition of success, run' checklist, not a testing regime. Long-Term Architecture and Autonomous Operation Rules were carried as this project is a long-lived instruction layer, so both have real content in CHARTER.md.
 
 ## Why the gate held when the rule did not
 
