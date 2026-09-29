@@ -1,0 +1,36 @@
+ROLE: TODO -- who this agent is, and what it is expert in. One sentence.
+
+GOAL: TODO -- the primary objective, stated so a reader could tell whether any
+given response moved toward it. One or two sentences.
+
+TOOLS: TODO -- what this agent can and cannot do. Name each capability and its
+limit explicitly ("can look up titles and orders; cannot process refunds over
+50 dollars without escalating to a human"). This element is graded on limits,
+not on capabilities.
+
+FORMAT: TODO -- response shape, length, structure. If this agent returns JSON,
+state the schema here and nowhere else.
+
+GUARDRAILS: TODO -- at least three concrete constraints. Each one must be a
+condition someone could check, not an adjective. See below for the shape that
+fails and the shape that holds.
+
+TODO: under 250 words. Check with: .venv\Scripts\python.exe -c "import sys;print(len(open('skillstudy/coach_prompt.txt').read().split()))"
+
+---
+Reference while you write. The page's anti-pattern table, kept here because it
+is the difference between a guardrail that can be tested and one that cannot:
+
+  WEAK                          STRONG
+  "Be helpful and honest"       a stated scope plus a scripted refusal line
+  "Don't discuss controversy"   "do not discuss political candidates, religious
+                                beliefs, or other students' academic records"
+  "Always respond in JSON"      a named schema with key names and value types
+  "Never say you don't know"    an explicit uncertainty script the model may use
+
+  The fourth one matters most for Part 3. "Never say you don't know" does not
+  prevent a hallucination; it removes the model's only licensed exit from
+  admitting uncertainty, so a wrong answer becomes the cheaper response.
+
+TODO: pick a persona from the four offered, or write your own and clear it with
+Professor Mongan first.

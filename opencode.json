@@ -5,6 +5,29 @@
       "npm": "@ai-sdk/openai-compatible",
       "options": { "baseURL": "http://host.docker.internal:11434/v1" },
       "models": { "llama3.2": { "name": "llama3.2 (raw Ollama)" } }
+    },
+    "ollama-host": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "baseURL": "http://localhost:11434/v1" },
+      "models": { "llama3.2": { "name": "llama3.2 (host machine)" } }
+    }
+  },
+  "agent": {
+    "pattern-runner": {
+      "description": "Text-only agent for Skill Design Study Pattern 3 runs. All tools denied so the model can only emit text, which is what the JSON parse table measures.",
+      "mode": "primary",
+      "permission": {
+        "*": "deny",
+        "task": "deny"
+      }
+    },
+    "coach": {
+      "description": "The persona defined in Part 3 of the Skill Design Study",
+      "mode": "primary",
+      "prompt": "{file:./skillstudy/coach_prompt.txt}",
+      "permission": {
+        "*": "deny"
+      }
     }
   }
 }

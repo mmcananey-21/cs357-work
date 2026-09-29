@@ -1,0 +1,9 @@
+Give me information about the paper "Attention Is All You Need".
+
+Return only a JSON object with exactly these keys:
+  "title"   (string)
+  "year"    (integer)
+  "topics"  (array of strings, at most 3)
+
+Output the JSON object alone. No code fence, no explanation, no text before or
+after it.
