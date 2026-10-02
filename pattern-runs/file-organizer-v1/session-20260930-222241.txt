@@ -1,0 +1,50 @@
+# session 20260930-222241
+# skill: .agents\skills\file-organizer\SKILL.md
+
+===== turn 1 :: user =====
+a d b
+
+===== turn 1 :: assistant =====
+Let's review your answers.
+
+1. Which folder do you want worked on?
+   a) Downloads   b) Documents   c) Desktop   d) all three
+
+You've chosen folder 'a) Downloads'. I'll work on that folder.
+
+2. What is the actual problem?
+   a) can't find things   b) duplicates eating space
+   c) stale files from old terms   d) no clear structure
+
+You've chosen answer 'd) no clear structure'. This suggests that you need help organizing your files.
+
+3. When I hit a file I'm not sure about, what should I do?
+   a) copy it to a dated holding folder and leave the original alone
+   b) ask me about each one before doing anything with it
+   c) skip it entirely
+
+You've chosen answer 'b) ask me about each one before doing anything with it'. That makes sense, as we want to make sure we understand each file before making any decisions about it.
+
+Here's the next question for you to help me better understand what you need:
+
+Which terms can I treat as finished? a) anything older than six months   b) anything not opened this semester   c) I'll name them 
+
+Please reply with the letter of your preferred option.
+
+===== turn 2 :: user =====
+a
+
+===== turn 2 :: assistant =====
+You've chosen answer 'a) anything older than six months'. That means, we'll consider files older than 6 months as finished and ready to be moved to the "Archive-2024-03" folder.
+
+Next question:
+
+Are you familiar with the contents of your `C:\Users\micah\Downloads` folder, including files, folders, and any subfolders? 
+
+Please respond with one of the following options:
+   
+a) Yes
+   b) No
+   c) Mostly
+   
+Alternatively, simply let me know if you'd like me to help with anything else!
