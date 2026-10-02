@@ -3,6 +3,7 @@
 **Model:** `llama3.2` (local, via Ollama — `ollama list` reports `llama3.2:latest`, ID `a80c4f17acd5`, 2.0 GB)
 **opencode version:** `v1.18.30`
 **Skill:** `.agents/skills/file-organizer/SKILL.md`
+**Committed at:** https://github.com/mmcananey-21/cs357-work/tree/main/.agents/skills/file-organizer
 **Audience:** this skill is written for a **human user**, not an agent caller, so it has no structured-output rule.
 
 This README covers a file-organization skill written for a Windows 11 user with OneDrive and PowerShell 5.1, along with its trigger tests, its refinement log, and two runs of the final version. Supporting material: `REFINEMENT_LOG.md` (iterations and trigger troubleshooting), `TRIGGER_TESTS.md` (trigger evidence), `skillstudy/CODE_DESIGN.md` (the harness), and `PROMPT_LOG.md` (AI-assistance disclosure).
