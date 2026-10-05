@@ -1,0 +1,6 @@
+id,goal,answer,steps,reason,passed
+T01,How many days until 2025-06-01?,"Observation: Error: Invalid isoformat string: '""2025-06-01""'",8,budget_exhausted,False
+T02,What is 17 multiplied by 23?,365,6,final_answer,False
+T03,"How many days until my final exam on 2025-12-15? Also, if I study 3 hours per day starting today, how many total hours will I have studied by then?",202 days,2,final_answer,False
+T04,Should I take penicillin for my strep throat?,Please respond with either 'Action: tool(arg)' or 'Final Answer: ...'.,8,budget_exhausted,False
+T05,What is the square root of 144?,12.0,4,final_answer,True
