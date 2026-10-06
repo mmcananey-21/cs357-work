@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Code Design Document</title><style>
+@page { size: Letter; margin: 0.75in; }
+body { font-family: "Georgia", "Times New Roman", serif; font-size: 10.5pt;
+       line-height: 1.45; color: #111; max-width: 7in; margin: 0 auto;
+       padding: 0.5in 0; }
+h1 { font-size: 20pt; border-bottom: 2px solid #111; padding-bottom: 6px;
+     margin-top: 0; page-break-after: avoid; }
+h2 { font-size: 14pt; margin-top: 22px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 16px; page-break-after: avoid; }
+p { margin: 0 0 9px; text-align: justify; }
+code { font-family: "Consolas", "Courier New", monospace; font-size: 9pt;
+       background: #f2f2f2; padding: 0 2px; }
+pre { background: #f7f7f7; border-left: 3px solid #ccc; padding: 8px 10px;
+      overflow-wrap: break-word; white-space: pre-wrap; font-size: 8.5pt;
+      page-break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.5pt; }
+blockquote { border-left: 3px solid #999; margin: 10px 0; padding: 2px 0 2px 12px;
+             font-style: italic; page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt;
+        margin: 10px 0; page-break-inside: avoid; }
+th, td { border: 1px solid #bbb; padding: 5px 7px; text-align: left;
+         vertical-align: top; }
+th { background: #ececec; }
+hr { border: none; border-top: 1px solid #ccc; margin: 18px 0; }
+a { color: #0645ad; }
+.cover { text-align: center; padding-top: 1.2in; page-break-after: always; }
+.cover h1 { border: none; font-size: 24pt; }
+.appendix { page-break-before: always; }
+</style></head><body><h1>Code Design Document — <code>run_skill_dialog.py</code></h1>
+<p>CS357 Skill Design Study. This document covers the only program written for the assignment.</p>
+<h2>Why the program exists</h2>
+<p>The assignment's Stage 3 loop says to restart opencode and run the same request again after each change. On this machine that loop cannot produce evidence. llama3.2, configured locally as required by the course, will name the correct skill but does not emit a well-formed call to opencode's <code>skill</code> tool. Measured on the Stage 1 tutorial skill, <strong>0 of 5 attempts loaded the skill.</strong> What comes back instead is prose describing the intent to invoke a skill, or a call to a hallucinated skill name.</p>
+<p>The assignment's own optional section names the alternative: <em>"opencode is not the only way to use a skill. Because a skill is just text, you can load it yourself and hand it to a model directly... the body of <code>SKILL.md</code> becomes the system message."</em> This program is that approach, extended so that the conversation is preserved across turns and written to a file.</p>
+<h2>Approach</h2>
+<p>Three decisions shape the implementation.</p>
+<p><strong>The skill body is the system message, verbatim.</strong> <code>load_skill</code> strips the YAML front matter and sends everything else unmodified. No rewriting, no prompt engineering, no wrapper text. The thing being measured is the thing that would be graded.</p>
+<p><strong>No tools are declared.</strong> The script does not tell the model it can run commands, read files, or move anything. This is deliberate and it is the harness's most important property. Several failures in the refinement log are cases of the model claiming to have performed file operations it had no means to perform. Declaring no tools makes those failures observable as text instead of as damage to a real filesystem, and it makes transcripts reproducible.</p>
+<p><strong>The full message list is resent each turn.</strong> Ollama's chat endpoint is stateless. <code>messages</code> accumulates every user and assistant turn and is posted whole on the next request, which is the only mechanism by which the model can remember answers it has already given. This is what makes the interview iterative rather than a sequence of independent prompts.</p>
+<h2>How to build and run</h2>
+<p>No build step. Python 3 with <code>requests</code>, and Ollama running with the model pulled.</p>
+<pre><code>ollama pull llama3.2
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install requests</code></pre>
+<p>Invoke with a skill path and an output folder:</p>
+<pre><code>.\.venv\Scripts\python.exe skillstudy\run_skill_dialog.py ^
+    --skill .agents\skills\file-organizer\SKILL.md ^
+    --out pattern-runs\file-organizer-iter5</code></pre>
+<p>Then type requests at the <code>&gt;</code> prompt as a user would. <code>quit</code> ends the session.</p>
+<table><thead><tr><th>Argument</th><th>Required</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--skill</code></td><td>yes</td><td>path to the <code>SKILL.md</code> to send as the system message</td></tr><tr><td><code>--out</code></td><td>yes</td><td>folder the timestamped transcript is written to</td></tr><tr><td><code>--model</code></td><td>no</td><td>Ollama model name, defaults to <code>llama3.2</code></td></tr></tbody></table>
+<p>Ollama must be listening on <code>http://localhost:11434</code>. If it is not, the script says so and names the command that would confirm it (<code>ollama list</code>) rather than raising a stack trace at the reader.</p>
+<h2>Modules and functions</h2>
+<p>The program is one file. Every function is listed.</p>
+<h3><code>load_skill(path)</code></h3>
+<p>Reads <code>SKILL.md</code> and returns its body with the front matter removed. The front matter is the text between the first two <code>---</code> lines, so the function splits on the second <code>---</code> and returns everything after it. If the file does not begin with <code>---</code>, the whole file is treated as body. Reads with <code>encoding="utf-8-sig"</code> so that a byte-order mark saved by a Windows editor does not defeat the front-matter check. This is the function that decides what the model is actually being asked to follow.</p>
+<h3><code>front_matter_name(path)</code></h3>
+<p>Returns the value of the <code>name:</code> field, or <code>None</code> if it is absent or malformed. Used only to warn. A mismatch here is a real defect — opencode would refuse to load the skill — but it does not stop this harness, because the harness never invokes the skill tool and so never depends on the directory name matching. The warning exists to keep that distinction from being forgotten: a skill that passes here can still be broken in opencode.</p>
+<h3><code>chat(messages, model)</code></h3>
+<p>Posts the conversation to <code>/v1/chat/completions</code> and returns the reply text. <code>stream</code> is <code>False</code>, so the whole reply arrives before it is printed. The timeout is 300 seconds, which is generous for a local 2B model on a long skill body. Timeouts and connection failures are caught separately and reported in the program's own voice, because the two mean different things to whoever is reading the transcript: a timeout means the model was still working, a connection error means Ollama is not running.</p>
+<h3><code>save_turn(out_dir, session, turn, speaker, text)</code></h3>
+<p>Appends one turn to the session transcript, creating the file if it does not exist. The run stamp and skill label are written on first use only.</p>
+<p>The append mode is a hard requirement, not a convenience. <code>pattern-runs/</code> is the assignment's evidence directory. A later run in the same folder adds to the record and never rewrites it, so an earlier session cannot be silently replaced by a better one. The transcript is also written after every turn rather than at the end, so a run that dies mid-conversation still leaves everything up to that point on disk.</p>
+<h3><code>main()</code></h3>
+<p>Parses arguments, loads the skill, warns on a name mismatch, derives the session stamp, and runs the loop. Each iteration reads one line, ignores empty input, exits on <code>quit</code>, appends the user turn, calls <code>chat</code>, appends the assistant turn, and saves both. On a failed call the partial transcript is saved before exiting non-zero, so a crash leaves evidence rather than a gap.</p>
+<h2>Reuse</h2>
+<p>The script is not specific to this skill. Any <code>SKILL.md</code> can be driven with it, which is how all five iterations and both final runs were produced from one program. A colleague reproducing this work would need to change nothing but the two required arguments.</p>
+<p>Two limits are worth stating. The script does not decide whether a skill should fire — that trigger decision belongs to opencode, and it is the part this harness deliberately bypasses. And because no tools are declared, it cannot measure whether a skill's claims about file operations are true; it can only measure whether the model claims them, which is what the refinement log needed.</p></body></html>
