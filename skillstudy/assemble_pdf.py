@@ -20,19 +20,16 @@ OUT = ROOT / "submission.html"
 
 SECTIONS = [
     ("Skill Design Study — CS357", ["README.md"]),
-    ("Appendix A: Final SKILL.md", [".agents/skills/file-organizer/SKILL.md"]),
-    ("Appendix B: Trigger Tests", ["TRIGGER_TESTS.md"]),
-    ("Appendix C: Refinement Log", ["REFINEMENT_LOG.md"]),
+    ("Appendix A: Final SKILL.md", [".agents/skills/kickoff-interview/SKILL.md"]),
+    ("Appendix B: Trigger Tests", ["skillstudy/kickoff-trigger-tests.md"]),
+    ("Appendix C: Refinement Log", ["skillstudy/kickoff-refinement-log.md"]),
     (
-        "Appendix D: Transcript of a full run of the final skill's predecessor",
-        ["pattern-runs/file-organizer-iter3/session-20261001-223422.txt"],
+        "Appendix D: Transcript of a full run of the final version",
+        ["pattern-runs/kickoff-interview-final-a/session-20261202-182611.txt"],
     ),
     (
-        "Appendix E: Final version, run twice",
-        [
-            "pattern-runs/file-organizer-final/session-20261001-231959.txt",
-            "pattern-runs/file-organizer-final/session-20261001-232239.txt",
-        ],
+        "Appendix E: Second run of the same version",
+        ["pattern-runs/kickoff-interview-final-b/session-20261202-182648.txt"],
     ),
     ("Appendix F: Code design document", ["skillstudy/CODE_DESIGN.md"]),
     ("Appendix G: AI assistance log", ["PROMPT_LOG.md"]),
@@ -58,6 +55,16 @@ def render(md):
     lines = md.splitlines()
     html_out = []
     i = 0
+
+    # A leading front-matter block is shown as code, so the name: and
+    # description: lines do not collapse into one paragraph in the PDF.
+    if lines and lines[0].strip() == "---":
+        for j in range(1, len(lines)):
+            if lines[j].strip() == "---":
+                body = html.escape("\n".join(lines[:j + 1]), quote=False)
+                html_out.append(f"<pre><code>{body}</code></pre>")
+                i = j + 1
+                break
 
     while i < len(lines):
         line = lines[i]

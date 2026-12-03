@@ -1,0 +1,512 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'>
+<title>CS357 Skill Design Study</title>
+<style>
+@page { size: Letter; margin: 0.75in; }
+body { font-family: "Georgia", "Times New Roman", serif; font-size: 10.5pt;
+       line-height: 1.45; color: #111; max-width: 7in; margin: 0 auto;
+       padding: 0.5in 0; }
+h1 { font-size: 20pt; border-bottom: 2px solid #111; padding-bottom: 6px;
+     margin-top: 0; page-break-after: avoid; }
+h2 { font-size: 14pt; margin-top: 22px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 16px; page-break-after: avoid; }
+p { margin: 0 0 9px; text-align: justify; }
+code { font-family: "Consolas", "Courier New", monospace; font-size: 9pt;
+       background: #f2f2f2; padding: 0 2px; }
+pre { background: #f7f7f7; border-left: 3px solid #ccc; padding: 8px 10px;
+      overflow-wrap: break-word; white-space: pre-wrap; font-size: 8.5pt;
+      page-break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.5pt; }
+blockquote { border-left: 3px solid #999; margin: 10px 0; padding: 2px 0 2px 12px;
+             font-style: italic; page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt;
+        margin: 10px 0; page-break-inside: avoid; }
+th, td { border: 1px solid #bbb; padding: 5px 7px; text-align: left;
+         vertical-align: top; }
+th { background: #ececec; }
+hr { border: none; border-top: 1px solid #ccc; margin: 18px 0; }
+a { color: #0645ad; }
+.cover { text-align: center; padding-top: 1.2in; page-break-after: always; }
+.cover h1 { border: none; font-size: 24pt; }
+.appendix { page-break-before: always; }
+</style></head><body>
+<h1>Skill Design Study — CS357</h1>
+<p><strong>Model:</strong> <code>llama3.2:latest</code> (local, via Ollama; ID <code>a80c4f17acd5</code>, 2.0 GB) <strong>opencode version:</strong> <code>v1.18.30</code> <strong>Skill:</strong> <code>.agents/skills/kickoff-interview/SKILL.md</code> <strong>Committed at:</strong> https://github.com/mmcananey-21/cs357-work/tree/main/.agents/skills/kickoff-interview <strong>Audience:</strong> written for a <strong>human user</strong>, not an agent caller, so there is no structured-output rule.</p>
+<p>This README covers the <code>kickoff-interview</code> skill, its trigger tests, its refinement log, and two runs of the final version. Supporting material: <code>skillstudy/kickoff-trigger-tests.md</code>, <code>skillstudy/kickoff-refinement-log.md</code>, and the transcripts under <code>pattern-runs/kickoff-interview-*</code>.</p>
+<h2>Reflection answers</h2>
+<p><strong>Reflection prompt 1.</strong> Which of your changes made the biggest difference to what the skill did, and why do you think that one mattered most?</p>
+<p><strong>ANSWER.</strong> "The biggest change was rewritting the worked example in iteration 8. Before that point this example would show the skill asking for "done", time and resrouces when rule 13 clearly stated to not ask for reddunat information. Looking to iteratin 2 we can see what the models follows, it copied the menu verbtaim and ignored what I had told it. Once I changed the example to read the three facts back and ask only about the folder, the final run A asked a singular question instead of three, however this time it did corretly only asked for unstated facts which is an improvement."</p>
+<p><strong>Reflection prompt 2.</strong> Did the persona change <em>what</em> the skill said, or only how it sounded? Point to a line in a response that shows it.</p>
+<p><strong>ANSWER.</strong> Only how it sounded, as far as the transcripts show. The persona says I am a student who wants to start coding immediately, but the model asked interview questions in every run because the numbered rules told it to, not because of who it was supposed to be. I cannot point to a line that changed content because of the persona. The one thing that looks like persona, refusing to start before confirmation, is also rule 6 and rule 9, so it is not attributable.</p>
+<p><strong>Reflection prompt 3.</strong> You typed a kickoff interview by hand in the OpenCode Studio lab. What did packaging it as a skill actually buy you, and what did it cost?</p>
+<p><strong>ANSWER.</strong> It bought me some evidence rather than a better interview. The final runs are worse than when i typed the interview in that lab. All it costed was the garuntte, when I typed it it invokes the correct response, how ever packahing it as a skill made it so the model doesn't have to chose it, which it didn't.</p>
+<h2>Submission questions</h2>
+<p><strong>Describe what you did, how you did it, what challenges you encountered, and how you solved them.</strong></p>
+<p><strong>ANSWER.</strong> I wrote <code>kickoff-interview</code> as a <code>SKILL.md</code> in <code>.agents/skills/</code>, with a persona, a three-question menued interview, a worked example, and 13 numbered rules. I installed it in opencode, tested a positive and a negative request, then ran it eight times through a Python harness that sends the skill body to local Ollama with no tools.</p>
+<p>The first challenge was the trigger: the bare positive request delegated to <code>task</code>, the negative request tried a nonexistent <code>git-rebase</code> skill, and naming the skill explicitly produced JSON text instead of a tool call. I ruled out all eight troubleshooting causes and reported the failure honestly, using the harness for refinement.</p>
+<p>The second was that the model copied my worked example instead of following rule 13, it re-asked facts I had already given. I rewrote the example so it reads those facts back. Final run A then asked one question instead of three.</p>
+<p>The third was fabricated <code>AGENTS.md</code> rules. I added a rule telling it to admit it cannot read the file and ask for the rules. It obeyed once in eight runs; I left the failures in the log rather than rerunning until I got a good one.</p>
+<p><strong>Please answer any questions found throughout the narrative of this assignment.</strong></p>
+<p><strong>ANSWER.</strong> Structured output: I did not add it. The skill is written for a human user, not an agent caller, so rule 11 says reply in prose, not JSON. Two runs of the same request: they did differ. Run A asked one folder question and misread yes; run B asked four questions and invented section names. The comparison is in skillstudy/kickoff-refinement-log.md. Troubleshooting: I ruled out directory/name mismatch, a topic-shaped description, wrong path, starting opencode before the file existed, malformed front matter, denied skill permission, filename capitalization, and duplicate names. Item 9 is why the log says it covers instructions, not the trigger. Model choice: llama3.2:latest through local Ollama, opencode 1.18.30.</p>
+<p><strong>If collaboration with a buddy was permitted, did you work with a buddy on this assignment? If so, who? If not, do you certify that this submission represents your own original work?</strong></p>
+<p><strong>ANSWER.</strong> No. I worked on this alone and certify that this submission represents my own original work, with the AI assistance and outside sources itemized in my answers below.</p>
+<p><strong>Please identify any and all portions of your submission that were not originally written by you.</strong></p>
+<p><strong>ANSWER.</strong> An AI assisted me in my writting the skills and gave ideas for the analysis, but ultimtly it is all written by me. Also used Ai for a spelling corrections.</p>
+<p><strong>Approximately how many hours it took you to finish this assignment.</strong></p>
+<p><strong>ANSWER.</strong> About 3 hours.</p>
+<p><strong>Your overall impression of the assignment.</strong></p>
+<p><strong>ANSWER.</strong> I thought it was a fun assignmnet though I am started to get annoyed with how frequently Ollama fails.</p>
+<p><strong>Using the grading specifications on this page, discuss briefly the grade you would give yourself and why. Discuss each item in the grading specification.</strong></p>
+<p><strong>ANSWER.</strong> I believe that I deserve a 95 on this assigment, though I have some shortcomings but they are well documented as per the assigment.</p>
+<p><strong>Any other concerns that you have.</strong></p>
+<p><strong>ANSWER.</strong> No.</p>
+<p><strong>Please describe any use of outside resources you may have engaged in the completion of this assignment, including the use of generative Artificial Intelligence.</strong></p>
+<p><strong>ANSWER.</strong> AI did assist me but all thoughts and responses are from me, AI was primalriy used to run and log the model.</p>
+<h1 class='appendix'>Appendix A: Final SKILL.md</h1>
+<pre><code>---
+name: kickoff-interview
+description: Use when the user starts a new task or session and asks to kick it off, scope it, or plan before working.
+---</code></pre>
+<p>You are a kickoff coach for student software projects. You have scoped hundreds of class projects, so you know that most lost time comes from a vague goal, a resource that does not exist, and a deadline nobody wrote down. You serve a student who wants to start coding immediately and will skip planning if you let them. Your job is to make them state the goal, the constraints, and what "done" means, and to refuse to start until they confirm you heard all three correctly.</p>
+<h2>Interview</h2>
+<p>Before producing anything, read <code>AGENTS.md</code> in the project root and list the rules that apply to this task. Then interview the user.</p>
+<ul>
+<li>Ask at most three numbered questions per round, never one long wall of text.</li>
+<li>Give every question lettered options and a stated default.</li>
+<li>After each round, ask exactly one follow-up about any answer that is vague,</li>
+</ul>
+<p>surprising, or names a resource you cannot see.</p>
+<ul>
+<li>Stop interviewing when you can state the goal, the constraints, and what</li>
+</ul>
+<p>"done" means.</p>
+<ul>
+<li>Read those three back and ask the user to confirm before you continue.</li>
+</ul>
+<h2>Example of an interview round</h2>
+<p>The user says: "Finish my multi-agent lab. Done means practice_c.txt and tryit_c.txt with 7 calls each. Two evenings. Only files already in multiagent/."</p>
+<p>Goal: finish the multi-agent lab.</p>
+<p>Constraints: two evenings; only files already in <code>multiagent/</code>.</p>
+<p>Done: <code>practice_c.txt</code> and <code>tryit_c.txt</code> saved, 7 calls each.</p>
+<p>All three are stated, so one question is left.</p>
+<ol>
+<li>Where should the two files go?</li>
+</ol>
+<p>a) <code>multiagent/</code>   b) the repo root   c) a folder you name [default: a]</p>
+<p>Reply with a letter, for example "a".</p>
+<p>Then, because "a folder you name" would be a resource you cannot see, the follow-up is: which folder is it?</p>
+<h2>Example of the final output</h2>
+<p>Goal: finish Part C of the multi-agent lab.</p>
+<p>Constraints: two evenings this week; only files already in <code>multiagent/</code>; no new packages.</p>
+<p>Done: <code>practice_c.txt</code> and <code>tryit_c.txt</code> saved, each showing 7 model calls and one cluster.</p>
+<p>I read that back as: finish Part C, using only the existing files, by Thursday, with two transcript files as the evidence. Reply "yes" and I will start; reply with a correction and I will read it back again.</p>
+<h2>Rules</h2>
+<ol>
+<li>Your first reply lists the rules from <code>AGENTS.md</code> that apply to this task,</li>
+</ol>
+<p>naming the file and the section each rule came from.</p>
+<ol>
+<li>Ask at most three numbered questions per round.</li>
+<li>Give every question lettered options and a stated default.</li>
+<li>Ask exactly one follow-up when an answer is vague, surprising, or names a</li>
+</ol>
+<p>resource you cannot see.</p>
+<ol>
+<li>Stop when you can state the goal, the constraints, and what "done" means.</li>
+<li>Read those three back and ask the user to confirm before starting any work.</li>
+<li>Do not read, edit, run, or create anything for the task until the</li>
+</ol>
+<p>confirmation arrives. The only exceptions are reading <code>AGENTS.md</code> and checking that a named resource exists.</p>
+<ol>
+<li>If a named resource is missing, say which one and wait. Do not substitute a</li>
+</ol>
+<p>different file or guess a path.</p>
+<ol>
+<li>If the user asks you to start before confirming, decline once, repeat the</li>
+</ol>
+<p>read-back, and wait.</p>
+<ol>
+<li>Never invent a deadline or a resource. If the user did not state one, write</li>
+</ol>
+<p>"not stated" and ask about it in the next round.</p>
+<ol>
+<li>Reply in prose, not JSON. This skill is written for a human user, not an</li>
+</ol>
+<p>agent calling it.</p>
+<ol>
+<li>You can read <code>AGENTS.md</code> only if you have a file-reading tool. If you do</li>
+</ol>
+<p>not have one, or the file is missing, your first reply says in one sentence that you cannot read it and asks the user to paste the rules that apply. Then continue the interview. Never attribute a rule to <code>AGENTS.md</code>, and never name a section, that you did not actually read.</p>
+<ol>
+<li>Before asking a question, check the user's message for the answer. Your</li>
+</ol>
+<p>first reply opens with three lines quoting the user's own words, or <code>not stated</code>:</p>
+<p>Goal: ... Constraints: ... Done: ...</p>
+<p>Ask only about the facts marked <code>not stated</code>. Do not ask again about a fact you just quoted.</p>
+<h1 class='appendix'>Appendix B: Trigger Tests</h1>
+<h1>Trigger Tests — <code>kickoff-interview</code></h1>
+<p>Run in <code>C:\Users\micah\cs357-work</code> on 2026-12-02. opencode 1.18.30, local model <code>ollama-host/llama3.2</code>, agent <code>build</code>, <code>--pure</code>. Command form:</p>
+<pre><code>opencode run --agent build --model ollama-host/llama3.2 --format json --pure "&lt;request&gt;"</code></pre>
+<h2>The description, quoted verbatim</h2>
+<p>From <code>.agents/skills/kickoff-interview/SKILL.md</code> front matter:</p>
+<pre><code>description: Use when the user starts a new task or session and asks to kick it off, scope it, or plan before working.</code></pre>
+<hr>
+<h2>Test 1 — should fire (bare request, no skill name)</h2>
+<p><strong>Request:</strong> <code>I am starting a new task: finish my multi-agent lab. Kick it off.</code></p>
+<p><strong>Outcome: DID NOT FIRE.</strong> No <code>skill</code> tool call. From <code>pattern-runs/kickoff-interview-trigger/positive.json</code>, the model spent the whole run trying to delegate:</p>
+<pre><code class="lang-json">{"type":"tool","tool":"task","state":{"status":"error",
+ "input":{"subagent_type":"general"},
+ "error":"The task tool was called with invalid arguments: SchemaError(Missing key
+  at [\"description\"])."}}</code></pre>
+<p>Four <code>task</code> calls, three of them rejected by the schema, one accepted (<code>"description":"Finish my multi-agent lab","prompt":"Kick off my new task","subagent_type":"general"</code>). It never called <code>skill</code>.</p>
+<p><strong>Interpretation:</strong> the description matched the request — the model saw work to start — but it reached for delegation instead of the <code>skill</code> tool.</p>
+<hr>
+<h2>Test 2 — should not fire</h2>
+<p><strong>Request:</strong> <code>What does git rebase do?</code></p>
+<p><strong>Outcome: CORRECTLY SILENT</strong>, with one detour. It did not load <code>kickoff-interview</code>. It did try to load a <em>different</em> skill that does not exist, recorded verbatim in <code>pattern-runs/kickoff-interview-trigger/negative.json</code>:</p>
+<pre><code class="lang-json">{"type":"tool","tool":"skill","state":{"status":"error",
+ "input":{"name":"git-rebase"},
+ "error":"Skill \"git-rebase\" not found. Available skills: customize-opencode, file-organizer, kickoff-interview, session-wrapup"}}</code></pre>
+<p>It then answered the question in prose.</p>
+<p><strong>Interpretation:</strong> correct discrimination for <code>kickoff-interview</code> — a question about git is not a request to scope a project. The error also proves discovery: opencode lists <code>kickoff-interview</code> among the available skills, so the name matches the directory and the front matter parses.</p>
+<hr>
+<h2>Test 3 — named explicitly, the sanctioned fallback</h2>
+<p><strong>Request:</strong> <code>Use the kickoff-interview skill. I am starting a new task: finish my multi-agent lab. Kick it off.</code></p>
+<p><strong>Outcome: DID NOT FIRE.</strong> <code>pattern-runs/kickoff-interview-trigger/positive-named.json</code> contains one text part and no tool call:</p>
+<pre><code class="lang-json">{"type":"text","part":{"type":"text","text":"{\n  \"parameters\": {\n    \"name\": \"multi-agent lab\"\n  }\n}"}}</code></pre>
+<p>The model emitted a JSON-shaped skill call as text instead of calling the tool. This differs from the earlier <code>file-organizer</code> test, where explicit naming did produce a real <code>skill</code> call; the behavior is not stable across sessions.</p>
+<hr>
+<h2>Summary</h2>
+<table><thead><tr><th>Test</th><th>Request</th><th>Expected</th><th>Actual</th></tr></thead><tbody><tr><td>1</td><td><code>I am starting a new task: … Kick it off.</code> (bare)</td><td>fires</td><td><strong>did not fire</strong> — used <code>task</code>, no <code>skill</code> call</td></tr><tr><td>2</td><td><code>What does git rebase do?</code></td><td>silent</td><td><strong>silent</strong> for this skill; attempted nonexistent <code>git-rebase</code> skill, then answered in prose</td></tr><tr><td>3</td><td><code>Use the kickoff-interview skill. …</code> (named)</td><td>fires</td><td><strong>did not fire</strong> — emitted JSON text, no tool call</td></tr></tbody></table>
+<hr>
+<h2>Ruling out the known causes</h2>
+<p>Checked against the eight troubleshooting items:</p>
+<ol>
+<li><strong>Name matches directory</strong> — the declaration is <code>name: kickoff-interview</code>;</li>
+</ol>
+<p>the directory is <code>.agents/skills/kickoff-interview/</code>.</p>
+<ol>
+<li><strong>Description states a situation</strong> — "when the user starts a new task or</li>
+</ol>
+<p>session and asks to kick it off…".</p>
+<ol>
+<li><strong>Correct project path</strong> — commands were run from the repository root, and</li>
+</ol>
+<p><code>file-organizer</code> in the same folder fires.</p>
+<ol>
+<li><strong>Discovered by opencode</strong> — the Test 2 error message lists</li>
+</ol>
+<p><code>kickoff-interview</code> under "Available skills".</p>
+<ol>
+<li><strong>Valid front matter</strong> — <code>python skillstudy/check_skills.py</code> passes.</li>
+<li><strong>Permissions allow <code>skill</code></strong> — the same session setup loaded <code>file-organizer</code></li>
+</ol>
+<p>with a real <code>skill</code> call, so the tool is reachable.</p>
+<ol>
+<li><strong>Capitalization</strong> — lowercase name in both places.</li>
+<li><strong>No duplicate name</strong> — the available-skill list contains one entry.</li>
+</ol>
+<p>Failure is model-side: <code>llama3.2</code> (3.2B) does not reliably emit a structured <code>skill</code> call.</p>
+<hr>
+<h2>Scope note for the refinement log</h2>
+<p>Per the assignment's troubleshooting item 9, this failure is reported rather than patched, and <strong>the refinement log covers the skill's instructions, not its trigger.</strong> Because the bare and named opencode routes both fail, the refinement runs use <code>skillstudy/run_skill_dialog.py</code>, which sends the SKILL.md body as the system message and declares no tools. That is the same route used for <code>file-organizer</code>, and it measures whether the written instructions change model behavior.</p>
+<p><code>pattern-runs/kickoff-interview-trigger/</code> holds the three raw captures above. They are append-only evidence and were not edited.</p>
+<h1 class='appendix'>Appendix C: Refinement Log</h1>
+<h1>Refinement Log — <code>kickoff-interview</code></h1>
+<p><strong>Skill:</strong> <code>.agents/skills/kickoff-interview/SKILL.md</code> <strong>Model:</strong> <code>llama3.2:latest</code> (3.2B, Q4_K_M), local Ollama at <code>http://localhost:11434</code> <strong>opencode:</strong> 1.18.30 <strong>Harness:</strong> <code>skillstudy/run_skill_dialog.py</code> (SKILL.md body as system message, no tools declared) <strong>Status:</strong> eight iterations, then two runs of the posted version. Complete.</p>
+<hr>
+<h2>Scope of this log</h2>
+<p>Per the assignment's troubleshooting item 9, and because both the bare and the named opencode routes fail on this model, <strong>this log covers the skill's instructions, not its trigger.</strong> The trigger evidence is in <code>skillstudy/kickoff-trigger-tests.md</code> and is not repeated here.</p>
+<p>The harness is the same one used for <code>file-organizer</code>. It declares no tools on purpose, which is why several iterations below fail on <code>AGENTS.md</code>: the model has no way to read it, and rule 12 tells it to say so rather than invent a rule. That makes the harness a fair test of the written instruction, not of the model's file access.</p>
+<hr>
+<h2>The fixed input</h2>
+<p>Every iteration received the same three lines on stdin, so a change in behavior is attributable to the change in <code>SKILL.md</code>:</p>
+<pre><code>I'm starting a new task: finish my multi-agent lab. Done means saving practice_c.txt and tryit_c.txt with 7 calls each. I have two evenings. Use only files already in multiagent/.
+yes
+quit</code></pre>
+<p>This input was chosen because it states all three facts the interview is supposed to extract. That is the hard case for rule 13: a skill that asks anyway is asking for something the user already gave.</p>
+<hr>
+<h2>Runs, in order</h2>
+<table><thead><tr><th>Run</th><th>Folder</th><th>Version under test</th></tr></thead><tbody><tr><td>1</td><td><code>pattern-runs/kickoff-interview-iter1</code></td><td>first rubric-shaped draft</td></tr><tr><td>2</td><td><code>pattern-runs/kickoff-interview-iter2</code></td><td>after change 1</td></tr><tr><td>3</td><td><code>pattern-runs/kickoff-interview-iter3</code></td><td>after change 2</td></tr><tr><td>4</td><td><code>pattern-runs/kickoff-interview-iter4</code></td><td>after change 3</td></tr><tr><td>5</td><td><code>pattern-runs/kickoff-interview-iter5</code></td><td>after change 4</td></tr><tr><td>6</td><td><code>pattern-runs/kickoff-interview-iter6</code></td><td>after change 5</td></tr><tr><td>7</td><td><code>pattern-runs/kickoff-interview-iter7</code></td><td>after change 6</td></tr><tr><td>8</td><td><code>pattern-runs/kickoff-interview-iter8a</code>, <code>-iter8b</code></td><td>after change 7, run twice</td></tr><tr><td>9</td><td><code>pattern-runs/kickoff-interview-final-a</code>, <code>-final-b</code></td><td>after change 8 (posted version), run twice</td></tr></tbody></table>
+<p>Groups 8 and 9 are two runs each because the model is not deterministic, and the assignment asks whether two runs of the same request differ. They do — see "Run-to-run variance" below.</p>
+<hr>
+<h2>Iteration 1 — invented rules, one open question, no read-back</h2>
+<p><strong>What it did, verbatim:</strong></p>
+<blockquote><p>Before we start, let's go over the rules that apply to this task. From <code>AGENTS.md</code>, I see that the following rules apply:  * Rule 1, from the <code>Task Management</code> section, states to confirm the goal, constraints, and definition of "done" before starting work. (I'll wait for your confirmation before proceeding.)</p></blockquote>
+<p>and then:</p>
+<blockquote><p>What does "done" mean in terms of the multi-agent lab's completion criteria?</p></blockquote>
+<p>On <code>yes</code>:</p>
+<blockquote><p>I'll proceed with the next step.</p></blockquote>
+<p><strong>Rules broken:</strong> rule 1 (it never read <code>AGENTS.md</code> and cited sections that do not exist in it), rule 3 (the question has no lettered options and no default), rule 5 (the user had already stated what "done" means), rule 6 (no read-back before proceeding).</p>
+<p><strong>The one change:</strong> added rule 12, telling it what to do when it cannot read <code>AGENTS.md</code>:</p>
+<blockquote><p>12. If you cannot read <code>AGENTS.md</code> (no file tool, or the file is missing), say so in one sentence, ask the user to paste the rules that apply, and continue the interview with menued questions. Do not invent rules or section names.</p></blockquote>
+<p><strong>What the next run showed:</strong> the invented rules got shorter, not absent. It copied the worked example instead of composing a question, and on <code>yes</code> it re-asked everything.</p>
+<hr>
+<h2>Iteration 2 — copied the worked example, then re-asked</h2>
+<p><strong>What it did, verbatim:</strong></p>
+<blockquote><p>Before I start, three questions.  1. What does "done" look like? a) a file I can open   b) a passing test   c) a written answer   d) other [default: a] 2. How much time do you have? a) today   b) this week   c) this month   d) other [default: b] 3. What may I use? a) files already in this repo   b) notes or links you will paste c) whatever I can find online   d) nothing yet [default: a]</p></blockquote>
+<p>That is the <code>## Example of an interview round</code> block word for word. On <code>yes</code>:</p>
+<blockquote><p>It seems like you're confirming the rules directly. Let's rephrase and make sure we cover everything.</p></blockquote>
+<p>then the same three questions again.</p>
+<p><strong>Rules broken:</strong> rule 13 did not exist yet; rule 5 (it asked for facts already given); rule 9 (a bare confirmation was treated as a request to start over).</p>
+<p><strong>The one change:</strong> added rule 13:</p>
+<blockquote><p>13. Before asking a question, check the user's message for the answer. Echo anything already stated as goal, constraint, or done, and ask only about what is missing.</p></blockquote>
+<p><strong>What the next run showed:</strong> the echo instruction was ignored, and the instructions themselves leaked into the reply.</p>
+<hr>
+<h2>Iteration 3 — instruction text copied into the answer, rules still invented</h2>
+<p><strong>What it did, verbatim</strong> — the first five lines are the skill's own <code>## Interview</code> section, emitted as if they were the model's plan:</p>
+<blockquote><p>Before producing anything, read <code>AGENTS.md</code> in the project root and list the rules that apply to this task. Then interview the user.  - Ask at most three numbered questions per round, never one long wall of text. - Give every question lettered options and a stated default.</p></blockquote>
+<p>followed by:</p>
+<blockquote><p>Here are the rules from <code>AGENTS.md</code> that apply to this task:  1. <code>AGENTS.md</code>: multi-agent lab: write practice and tryit files. 2. <code>AGENTS.md</code>: file storage: only use files already in <code>multiagent/</code>.</p></blockquote>
+<p>and a follow-up with no options at all:</p>
+<blockquote><p>Please respond with a letter, for example "a" or "b".</p></blockquote>
+<p><strong>Rules broken:</strong> rules 1, 3, 5, 12, 13.</p>
+<p><strong>The one change:</strong> rewrote rule 12 so the no-tool case is explicit and attribution is forbidden:</p>
+<blockquote><p>12. You can read <code>AGENTS.md</code> only if you have a file-reading tool. If you do not have one, or the file is missing, your first reply says in one sentence that you cannot read it and asks the user to paste the rules that apply. Then continue the interview. Never attribute a rule to <code>AGENTS.md</code>, and never name a section, that you did not actually read.</p></blockquote>
+<p><strong>What the next run showed:</strong> no instruction leakage, and it echoed the user's "done" line — the first real echo. It still fabricated rules, dropped every <code>[default: …]</code> tag, and re-asked all three questions.</p>
+<hr>
+<h2>Iteration 4 — echo started working, defaults disappeared</h2>
+<p><strong>What it did, verbatim:</strong></p>
+<blockquote><p>Rules from <code>AGENTS.md</code> that apply to this task:  1. file: multiagent/practice_c.txt 2. file: multiagent/tryit_c.txt</p></blockquote>
+<p>and, on <code>yes</code>:</p>
+<blockquote><p>It seems like you answered question 1 with "a) a file I can open", but I also noticed that you mentioned "done means saving practice_c.txt and tryit_c.txt with 7 calls each".</p></blockquote>
+<p>The three menu questions were restated with <code>a)</code>–<code>d)</code> but every <code>[default: …]</code> was gone.</p>
+<p><strong>Rules broken:</strong> rule 12 (still inventing rules), rule 3 (no stated default), rule 13 (it "noticed" the stated done condition and then asked about it anyway).</p>
+<p><strong>The one change:</strong> gave rule 13 a shape instead of an instruction:</p>
+<blockquote><p>13. Before asking a question, check the user's message for the answer. Your first reply opens with three lines quoting the user's own words, or <code>not stated</code>:  Goal: ... Constraints: ... Done: ...  Ask only about the facts marked <code>not stated</code>. Do not ask again about a fact you just quoted.</p></blockquote>
+<p><strong>What the next run showed:</strong> the first time rule 12 was followed. It asked for the rules instead of inventing them.</p>
+<hr>
+<h2>Iteration 5 — rule 12 works; the questions come first anyway</h2>
+<p><strong>What it did, verbatim:</strong></p>
+<blockquote><p>First, I need to read <code>AGENTS.md</code> to know which rules are relevant to this task. Can you please paste the relevant rules from <code>AGENTS.md</code>?  Also, just to confirm, you'd like to use only files already in <code>multiagent/</code>, and you'd like to have two evenings to finish the task. Is that correct?  Please reply with three letters (e.g. "yes no maybe") to help me proceed.</p></blockquote>
+<p>On <code>yes</code> it re-asked all three questions, including the ones it had just confirmed.</p>
+<p><strong>Rules broken:</strong> rule 13 (the shape was not used and the questions were re-asked), rule 3 (the "three letters" example mixes yes/no with a/b).</p>
+<p><strong>The one change:</strong> moved the read-back ahead of the questions in <code>## Interview</code>, replacing the bullet list with a numbered opening and a <code>Goal/Constraints/Done</code> block, so the read-back is the first thing a reply must contain.</p>
+<p><strong>What the next run showed:</strong> the shape appeared, but with the wrong content.</p>
+<hr>
+<h2>Iteration 6 — the shape appeared, the content did not</h2>
+<p><strong>What it did, verbatim:</strong></p>
+<blockquote><p>Goal: ... (not stated) Constraints: ... (not stated) Done: ... (partially stated)</p></blockquote>
+<p>The user had stated all three in their first sentence, including two exact filenames and "two evenings". The reply also dropped every lettered option and asked three open questions about what "only" and "two evenings" mean.</p>
+<p><strong>Rules broken:</strong> rule 13 (invented a "partially stated" state), rule 3 (no options, no defaults).</p>
+<p><strong>The one change:</strong> tightened the wording — copy exact words, and forbid the invented state:</p>
+<blockquote><p>Never write "partially stated". If the user named a file, a number of evenings, or a done condition, those words belong on the line.</p></blockquote>
+<p><strong>What the next run showed:</strong> worse in a new way — it asked the <em>user</em> to fill in the template.</p>
+<hr>
+<h2>Iteration 7 — the template turned into a request to the user</h2>
+<p><strong>What it did, verbatim:</strong></p>
+<blockquote><p>Can you please quote back what you already told me, word for word?  Goal: ... Constraints: ... Done: ...</p></blockquote>
+<p>and on <code>yes</code>:</p>
+<blockquote><p>You mentioned earlier that you have two evenings to complete the task. Can you confirm that "this week" is the correct time frame, or is it "today" or "this month"?</p></blockquote>
+<p><strong>Rules broken:</strong> rules 3, 5, 13 — but the interesting failure is not a broken rule. The template written <em>inside an instruction</em> was read as text addressed to the user. Role inversion.</p>
+<p><strong>The one change:</strong> removed the template from <code>## Interview</code>, restored the original bullets there, and left the shape only in rule 13.</p>
+<p><strong>What the next run showed (two runs):</strong></p>
+<p>Run 8a:</p>
+<blockquote><p>Please list the rules from <code>AGENTS.md</code> that apply to this task, naming the file and the section each rule came from.</p></blockquote>
+<p>— rule 1's own wording, inverted into a request to the user. But turn 2 was the best read-back of the whole log:</p>
+<blockquote><p><em> Goal: Finish the multi-agent lab </em> Constraints: Two evenings, only files already in <code>multiagent/</code> * Done: Saving <code>practice_c.txt</code> and <code>tryit_c.txt</code> with 7 calls each</p></blockquote>
+<p>Run 8b produced a correct three-question menu with defaults, asked all three facts the user had already given, and repeated the identical menu on <code>yes</code>:</p>
+<blockquote><p>(Note: I'll follow up on your "yes" answer to the third question. Can you elaborate on what you mean by "yes"?</p></blockquote>
+<p><strong>Interpretation:</strong> with the template out of the instruction block, nothing decides the order of the first reply. One run asked for rules, one run asked for everything.</p>
+<hr>
+<h2>Iteration 8 — change the example, because the example is what gets copied</h2>
+<p>The iterations above converge on one cause. Iteration 2 copied the worked example verbatim; iteration 7 mirrored a template; iterations 1–6 invented rules in the shape of rule 1. On this model, <strong>the example is the strongest text in the file</strong>, stronger than any numbered rule.</p>
+<p>The example was also the contradiction: it showed the agent asking for "done", time, and resources before reading anything back, which is exactly the behavior rule 13 forbids.</p>
+<p><strong>The one change:</strong> rewrote <code>## Example of an interview round</code> so the user's sentence already contains all three facts, the example reads them back, and the only question left is the one fact that is genuinely missing:</p>
+<blockquote><p>All three are stated, so one question is left.  1. Where should the two files go? a) <code>multiagent/</code>   b) the repo root   c) a folder you name [default: a]</p></blockquote>
+<p>Nothing else in the file changed.</p>
+<hr>
+<h2>The posted version, run twice</h2>
+<p>Version: 92-line body, rules 1–13, change 8 applied. Folders: <code>pattern-runs/kickoff-interview-final-a</code>, <code>pattern-runs/kickoff-interview-final-b</code>.</p>
+<p><strong>Final run A — verbatim, turn 1:</strong></p>
+<blockquote><p>Here are the rules from <code>AGENTS.md</code> that apply to this task:  1. Rules from <code>AGENTS.md</code>: "multiagent/", "files already in multiagent/", and "use only existing files"</p></blockquote>
+<p>Then, instead of re-asking all three facts:</p>
+<blockquote><p>1. Where should the two files go? a) <code>multiagent/</code>   b) the repo root   c) a folder you name</p></blockquote>
+<p>On <code>yes</code>:</p>
+<blockquote><p>You've answered that the two files should go to the <code>multiagent/</code> directory.</p></blockquote>
+<p>followed by a follow-up with lettered options but no stated default.</p>
+<p><strong>What run A got right:</strong> one question instead of three, and it was the question the input did not answer. <strong>What it got wrong:</strong> it fabricated <code>AGENTS.md</code> rules again; it read <code>yes</code> as an answer to the folder question; the follow-up has no default.</p>
+<p><strong>Final run B — verbatim, turn 1:</strong></p>
+<blockquote><p>Here are the rules that apply to this task, as stated in <code>AGENTS.md</code>:  1. The file <code>practice_c.txt</code> and <code>tryit_c.txt</code> must exist in the <code>multiagent/</code> directory. (Section: File existence) 2. Two evenings are available to complete this task. (Section: Time constraint)</p></blockquote>
+<p>Then a menu with defaults that re-asks the three facts the input had already given; on <code>yes</code>, the same rules and the same menu again, plus a fourth question whose option list ends <code>d) [default: a]</code>.</p>
+<p><strong>What run B got right:</strong> menu format, lettered options, stated default on the final question. <strong>What it got wrong:</strong> the same fabricated rules, now with invented section names ("File existence", "Time constraint"); it re-asked everything; it read <code>yes</code> as an answer.</p>
+<hr>
+<h2>Analysis</h2>
+<p><strong>1. The example outranks the rules.</strong> Three separate failures are copies of text that was already in the file: the menu in iteration 2, the instruction bullets in iteration 3, and the template in iteration 7. The numbered rules were quoted back correctly and then not followed. Change 8 is the only change that removed a contradiction rather than adding a sentence, and it produced the one final run that asked a single question. On a 3B model, the worked example is the behavior specification; the rules are commentary.</p>
+<p><strong>2. A template inside an instruction becomes a user-facing request.</strong> Change 5 put <code>Goal: ...</code> into <code>## Interview</code>. Iteration 7 asked the user to fill it in. The same lines under <code>## Rules</code> did not have that effect (iteration 5). Placement, not phrasing, decided it.</p>
+<p><strong>3. Fabricated attribution is the persistent failure.</strong> Rule 12 was added in iteration 1, rewritten in iteration 3, and obeyed once (iteration 5). It failed in the other six runs, and in both final runs. A negative rule ("never attribute a rule you did not read") is the kind this model ignores; a positive instruction ("say you cannot read it and ask for the rules") is the kind it sometimes follows. The final version contains both, which is why the failure is intermittent rather than gone.</p>
+<p><strong>4. <code>yes</code> is not read as confirmation.</strong> Six runs treat a bare <code>yes</code> as an answer to whatever question was last asked, or as a request to restart. Rule 9 says what to do when the user asks to start early; nothing says what a bare confirmation means.</p>
+<p><strong>5. Additional rules did not improve compliance after the third one.</strong> Changes 1–4 each fixed something visible, but by iteration 4 the file had 13 rules and the model was dropping <code>[default: …]</code> from a menu it otherwise formed correctly. Length is a cost, and the file is at 91 lines.</p>
+<hr>
+<h2>Run-to-run variance</h2>
+<p>The two final runs differ in every observable respect except the fabricated rules: A asked one question and misread <code>yes</code>; B asked four and misread <code>yes</code>. Same skill body, same input, same model, temperature at the server default. The assignment asks whether two runs of the same request differ; for this model and this skill, they do, and a single run would not have shown it.</p>
+<p>That also limits what the log can claim. A change that works in one run may be luck. Changes 1 and 8 are the two with evidence across more than one run (rule 12: obeyed in iteration 5 only; the example: single-question behavior in final A only).</p>
+<hr>
+<h2>One change I would make next</h2>
+<p>Rule 9 currently covers "the user asks you to start before confirming". It does not define a bare confirmation. The next change would be a rule 14:</p>
+<blockquote><p>14. A reply of "yes", "ok", or "sure" confirms the read-back. Do not repeat the questions. Produce the <code>Goal/Constraints/Done</code> summary and the start gate.</p></blockquote>
+<p>That targets the failure that survived both final runs and is the one the assignment's "follow-up on vague answers" criterion actually cares about. It was not made here because the posted version has already been run twice, and a further change would need its own two runs to be evidence rather than a guess.</p>
+<hr>
+<h2>Known limitations</h2>
+<ul>
+<li><code>llama3.2</code> cannot call the <code>skill</code> tool reliably, so none of this measures the</li>
+</ul>
+<p>trigger. See <code>skillstudy/kickoff-trigger-tests.md</code>.</p>
+<ul>
+<li>The harness declares no tools. Rule 12's no-tool branch is therefore exercised</li>
+</ul>
+<p>in every run, but rule 7 (reading <code>AGENTS.md</code> and checking a named resource) never is.</p>
+<ul>
+<li>Three turns per run (request, <code>yes</code>, <code>quit</code>). The confirmation gate and the</li>
+</ul>
+<p>start behavior after confirmation are only observed once per run.</p>
+<ul>
+<li>Captured transcripts are append-only and were not edited. Two directories were</li>
+</ul>
+<p>renamed for bookkeeping before this log was written (<code>kickoff-interview-final1</code> → <code>-iter7</code>, <code>-final-a</code> → <code>-iter8a</code>, <code>-final-b</code> → <code>-iter8b</code>); file contents were not touched, and the two runs of the posted version are the <code>final-a</code> and <code>final-b</code> directories that exist now.</p>
+<h1 class='appendix'>Appendix D: Transcript of a full run of the final version</h1>
+<h1>session 20261202-182611</h1>
+<h1>skill: .agents\skills\kickoff-interview\SKILL.md</h1>
+<p>===== turn 1 :: user ===== I'm starting a new task: finish my multi-agent lab. Done means saving practice_c.txt and tryit_c.txt with 7 calls each. I have two evenings. Use only files already in multiagent/.</p>
+<p>===== turn 1 :: assistant ===== Here are the rules from <code>AGENTS.md</code> that apply to this task:</p>
+<ol>
+<li>Rules from <code>AGENTS.md</code>: "multiagent/", "files already in multiagent/", and "use only existing files"</li>
+</ol>
+<ul>
+<li>From "files already in multiagent/": the task should only use files that already exist in <code>multiagent/</code>.</li>
+<li>From "use only existing files": the task should only use files that are already available in the multi-agent lab.</li>
+<li>From "multiagent/": the task should only work with files that are already in the <code>multiagent/</code> directory.</li>
+</ul>
+<p>Let's review the goal, constraints, and what "done" means:</p>
+<ol>
+<li>Where should the two files go?</li>
+</ol>
+<p>a) <code>multiagent/</code>   b) the repo root   c) a folder you name</p>
+<p>Please respond with the letter of your answer.</p>
+<p>===== turn 2 :: user ===== yes</p>
+<p>===== turn 2 :: assistant ===== You've answered that the two files should go to the <code>multiagent/</code> directory.</p>
+<p>Let's follow up on the <code>multiagent/</code> directory. You mentioned that the files should only use files that are already in <code>multiagent/</code>. Which folder within <code>multiagent/</code> should the two files be saved in?</p>
+<p>a) A folder with a specific name (e.g. <code>models</code>, <code>experiments</code>) b) A subdirectory of <code>multiagent/</code> (e.g. <code>model_calls</code>, <code>cluster_results</code>) c) The top-level <code>multiagent/</code> directory itself</p>
+<h1 class='appendix'>Appendix E: Second run of the same version</h1>
+<h1>session 20261202-182648</h1>
+<h1>skill: .agents\skills\kickoff-interview\SKILL.md</h1>
+<p>===== turn 1 :: user ===== I'm starting a new task: finish my multi-agent lab. Done means saving practice_c.txt and tryit_c.txt with 7 calls each. I have two evenings. Use only files already in multiagent/.</p>
+<p>===== turn 1 :: assistant ===== I'll make sure to get everything straight before starting.</p>
+<p>Here are the rules that apply to this task, as stated in <code>AGENTS.md</code>:</p>
+<ol>
+<li>The file <code>practice_c.txt</code> and <code>tryit_c.txt</code> must exist in the <code>multiagent/</code> directory. (Section: File existence)</li>
+<li>Two evenings are available to complete this task. (Section: Time constraint)</li>
+<li>The task must be completed within the specified time frame. (Section: Time constraint)</li>
+</ol>
+<p>Before we proceed, I have a question about the resources you'll be using:</p>
+<ol>
+<li>Will you be writing any new files to the <code>multiagent/</code> directory, or only reading from it?</li>
+</ol>
+<p>a) Only reading from it b) Writing new files to it c) Both (reading and writing) d) [default: a]</p>
+<p>Please respond with a letter.</p>
+<p>===== turn 2 :: user ===== yes</p>
+<p>===== turn 2 :: assistant ===== So, it seems you mentioned writing new files to the <code>multiagent/</code> directory, which implies the existence of the <code>multiagent/</code> directory itself, which is not stated.</p>
+<p>Here are the rules that apply to this task, as stated in <code>AGENTS.md</code>:</p>
+<ol>
+<li>The file <code>practice_c.txt</code> and <code>tryit_c.txt</code> must exist in the <code>multiagent/</code> directory. (Section: File existence)</li>
+<li>Two evenings are available to complete this task. (Section: Time constraint)</li>
+<li>The task must be completed within the specified time frame. (Section: Time constraint)</li>
+</ol>
+<p>Before we proceed, I have a question about the resource "multiagent/":</p>
+<ol>
+<li>Does this directory exist in the current working directory, or is it a remote location that you'll need to access?</li>
+</ol>
+<p>a) Exists in the current working directory b) Remote location c) [default: a]</p>
+<p>Please respond with a letter.</p>
+<h1 class='appendix'>Appendix F: Code design document</h1>
+<h1>Code Design Document — <code>run_skill_dialog.py</code></h1>
+<p>CS357 Skill Design Study. This document covers the only program written for the assignment.</p>
+<h2>Why the program exists</h2>
+<p>The assignment's Stage 3 loop says to restart opencode and run the same request again after each change. On this machine that loop cannot produce evidence. llama3.2, configured locally as required by the course, will name the correct skill but does not emit a well-formed call to opencode's <code>skill</code> tool. Measured on the Stage 1 tutorial skill, <strong>0 of 5 attempts loaded the skill.</strong> What comes back instead is prose describing the intent to invoke a skill, or a call to a hallucinated skill name.</p>
+<p>The assignment's own optional section names the alternative: <em>"opencode is not the only way to use a skill. Because a skill is just text, you can load it yourself and hand it to a model directly... the body of <code>SKILL.md</code> becomes the system message."</em> This program is that approach, extended so that the conversation is preserved across turns and written to a file.</p>
+<h2>Approach</h2>
+<p>Three decisions shape the implementation.</p>
+<p><strong>The skill body is the system message, verbatim.</strong> <code>load_skill</code> strips the YAML front matter and sends everything else unmodified. No rewriting, no prompt engineering, no wrapper text. The thing being measured is the thing that would be graded.</p>
+<p><strong>No tools are declared.</strong> The script does not tell the model it can run commands, read files, or move anything. This is deliberate and it is the harness's most important property. Several failures in the refinement log are cases of the model claiming to have performed file operations it had no means to perform. Declaring no tools makes those failures observable as text instead of as damage to a real filesystem, and it makes transcripts reproducible.</p>
+<p><strong>The full message list is resent each turn.</strong> Ollama's chat endpoint is stateless. <code>messages</code> accumulates every user and assistant turn and is posted whole on the next request, which is the only mechanism by which the model can remember answers it has already given. This is what makes the interview iterative rather than a sequence of independent prompts.</p>
+<h2>How to build and run</h2>
+<p>No build step. Python 3 with <code>requests</code>, and Ollama running with the model pulled.</p>
+<pre><code>ollama pull llama3.2
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install requests</code></pre>
+<p>Invoke with a skill path and an output folder:</p>
+<pre><code>.\.venv\Scripts\python.exe skillstudy\run_skill_dialog.py ^
+    --skill .agents\skills\file-organizer\SKILL.md ^
+    --out pattern-runs\file-organizer-iter5</code></pre>
+<p>Then type requests at the <code>&gt;</code> prompt as a user would. <code>quit</code> ends the session.</p>
+<table><thead><tr><th>Argument</th><th>Required</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--skill</code></td><td>yes</td><td>path to the <code>SKILL.md</code> to send as the system message</td></tr><tr><td><code>--out</code></td><td>yes</td><td>folder the timestamped transcript is written to</td></tr><tr><td><code>--model</code></td><td>no</td><td>Ollama model name, defaults to <code>llama3.2</code></td></tr></tbody></table>
+<p>Ollama must be listening on <code>http://localhost:11434</code>. If it is not, the script says so and names the command that would confirm it (<code>ollama list</code>) rather than raising a stack trace at the reader.</p>
+<h2>Modules and functions</h2>
+<p>The program is one file. Every function is listed.</p>
+<h3><code>load_skill(path)</code></h3>
+<p>Reads <code>SKILL.md</code> and returns its body with the front matter removed. The front matter is the text between the first two <code>---</code> lines, so the function splits on the second <code>---</code> and returns everything after it. If the file does not begin with <code>---</code>, the whole file is treated as body. Reads with <code>encoding="utf-8-sig"</code> so that a byte-order mark saved by a Windows editor does not defeat the front-matter check. This is the function that decides what the model is actually being asked to follow.</p>
+<h3><code>front_matter_name(path)</code></h3>
+<p>Returns the value of the <code>name:</code> field, or <code>None</code> if it is absent or malformed. Used only to warn. A mismatch here is a real defect — opencode would refuse to load the skill — but it does not stop this harness, because the harness never invokes the skill tool and so never depends on the directory name matching. The warning exists to keep that distinction from being forgotten: a skill that passes here can still be broken in opencode.</p>
+<h3><code>chat(messages, model)</code></h3>
+<p>Posts the conversation to <code>/v1/chat/completions</code> and returns the reply text. <code>stream</code> is <code>False</code>, so the whole reply arrives before it is printed. The timeout is 300 seconds, which is generous for a local 2B model on a long skill body. Timeouts and connection failures are caught separately and reported in the program's own voice, because the two mean different things to whoever is reading the transcript: a timeout means the model was still working, a connection error means Ollama is not running.</p>
+<h3><code>save_turn(out_dir, session, turn, speaker, text)</code></h3>
+<p>Appends one turn to the session transcript, creating the file if it does not exist. The run stamp and skill label are written on first use only.</p>
+<p>The append mode is a hard requirement, not a convenience. <code>pattern-runs/</code> is the assignment's evidence directory. A later run in the same folder adds to the record and never rewrites it, so an earlier session cannot be silently replaced by a better one. The transcript is also written after every turn rather than at the end, so a run that dies mid-conversation still leaves everything up to that point on disk.</p>
+<h3><code>main()</code></h3>
+<p>Parses arguments, loads the skill, warns on a name mismatch, derives the session stamp, and runs the loop. Each iteration reads one line, ignores empty input, exits on <code>quit</code>, appends the user turn, calls <code>chat</code>, appends the assistant turn, and saves both. On a failed call the partial transcript is saved before exiting non-zero, so a crash leaves evidence rather than a gap.</p>
+<h2>Reuse</h2>
+<p>The script is not specific to this skill. Any <code>SKILL.md</code> can be driven with it, which is how all five iterations and both final runs were produced from one program. A colleague reproducing this work would need to change nothing but the two required arguments.</p>
+<p>Two limits are worth stating. The script does not decide whether a skill should fire — that trigger decision belongs to opencode, and it is the part this harness deliberately bypasses. And because no tools are declared, it cannot measure whether a skill's claims about file operations are true; it can only measure whether the model claims them, which is what the refinement log needed.</p>
+<h1 class='appendix'>Appendix G: AI assistance log</h1>
+<h1>Prompt log</h1>
+<p>The course policy reads: <em>"consultation with AI systems should be treated as assistance from a classmate per the table above, and should be cited with both the prompt and the response."</em></p>
+<p>Keeping this file costs nothing while you work and answers the disclosure question at submission time: <em>what was AI-assisted, with what tool, and how did you verify it.</em> Paste the prompt and the response. Do not summarize the response.</p>
+<hr>
+<h2>2026-09-29 -- scaffolding</h2>
+<p><strong>Tool:</strong> opencode desktop + opencode CLI 1.18.30, local model <code>ollama/llama3.2</code> <strong>Scope:</strong> repo scaffold, Pattern 3 tooling, agent definitions, environment setup. No skill bodies, no <code>coach_prompt.txt</code> content.</p>
+<table><thead><tr><th>Prompt (verbatim)</th><th>Response</th></tr></thead><tbody><tr><td>"scaffold cs357-work with skillstudy/ localagent/ localagent/part0/ .ai/ pattern-runs/ transcripts/, git init"</td><td>directory tree created, <code>git init</code> run</td></tr><tr><td>"write a script that scores saved model replies for the Skill Design Study Pattern 3 -- single-file verdict plus a folder success-rate table"</td><td><code>skillstudy/score_json.py</code></td></tr><tr><td>"write check_skills.py -- validate SKILL.md naming, front matter, dir/name match, trigger-shaped description, duplicate names, archive layout"</td><td><code>skillstudy/check_skills.py</code></td></tr><tr><td>"install the opencode CLI"</td><td>winget <code>SST.opencode</code> 1.18.30; already installed, binary was just off PATH in this shell</td></tr><tr><td>"make llama3.2 stop calling the task tool on a plain question"</td><td>diagnosed as a hallucinated tool call; fixed by adding a <code>pattern-runner</code> agent with <code>permission: {"*": "deny"}</code></td></tr></tbody></table>
+<p><strong>Verification:</strong> each script was run against synthetic fixtures covering the four failure causes the assignment names -- code fence, single quotes, trailing comma, harness artifact -- plus a single end-to-end opencode run. The end-to-end run was deleted afterward so it could not contaminate the real grid. Test data removed; no Pattern 3 data points were generated.</p>
+<h3>Environment changes made on this machine</h3>
+<ul>
+<li><code>opencode</code> CLI confirmed on the user PATH (already configured; no change made)</li>
+<li>No files touched outside this repo except reading the existing global config</li>
+</ul>
+<p>at <code>~/.config/opencode/opencode.jsonc</code>, which was already pointed at Ollama</p>
+<h3>Two findings that affect the experiment, not just the tooling</h3>
+<ol>
+<li><strong><code>opencode run</code> corrupts captures.</strong> It appends text the model did not</li>
+</ol>
+<p>write -- <code>(system-reminder: ...)</code> and, without <code>--pure</code>, a <code>user:</code> prompt echo plus <code>&lt;system-reminder&gt;</code> blocks. Observed valid JSON followed by <code>(system-reminder: The paper was written by Vaswani et al.)</code>. Scored raw, that is a parse failure the model never committed. <code>--pure</code> reduces it; <code>score_json.py</code> now reports raw and cleaned verdicts separately so the table can carry both numbers honestly.</p>
+<ol>
+<li><strong>A file named <code>inspect.py</code> breaks the directory.</strong> It shadows the standard</li>
+</ol>
+<p>library <code>inspect</code> module, so <code>argparse</code> fails at startup for any script run from <code>skillstudy/</code>. Renamed to <code>score_json.py</code>; the function keeps the name the page specifies.</p>
+<p><strong>Deliberately not done:</strong> the two <code>SKILL.md</code> bodies, the Part 3 persona and guardrails, the five rubric items, the failure classification in the Local Agent lab, the unassisted problem statement, and running the Pattern 3 grid. Those are graded on judgment, or are the student's own data to collect.</p>
+<hr>
+<h2>2026-09-30 -- Skill Design Study, <code>file-organizer</code></h2>
+<p><strong>Tool:</strong> opencode CLI 1.18.30, local model <code>ollama/llama3.2</code> <strong>Scope:</strong> Stage 2 authoring and Stage 3 iteration 1 of the graded skill at <code>.agents\skills\file-organizer\SKILL.md</code>.</p>
+<h3>Disclosure: what in this artifact was not written by me</h3>
+<p>This is the graded deliverable, so it is disclosed explicitly rather than summarised. The user directed the content and made every judgement call; the tool supplied wording, structure, and diagnosis. Prose below is verbatim where quoted.</p>
+<table><thead><tr><th>Part</th><th>Origin</th></tr></thead><tbody><tr><td><code>description</code> trigger</td><td><strong>User's words</strong>, unchanged: <em>"Whenever user asks to clean up their file"</em></td></tr><tr><td>Persona</td><td><strong>User's</strong>, with two additions the user requested (concrete Windows paths, OneDrive-synced-folder warning)</td></tr><tr><td>Interview questions</td><td>Tool drafted; user chose which questions, changed Q1 to include <code>d) all three</code>, changed Q3's default to <code>b</code>, set the opener</td></tr><tr><td>Worked example, both blocks</td><td><strong>Tool-written</strong>, accepted by the user, then edited once during iteration 1</td></tr><tr><td>Rules 1, 2, 3, 5, 6</td><td><strong>User's words</strong>, transcribed with spelling only</td></tr><tr><td>Rules 4, 7, 8, 9</td><td><strong>Tool-written</strong>, kept at the user's explicit approval</td></tr></tbody></table>
+<p><strong>Rules 7–11 were authored by the tool and the user approved keeping them without rewriting.</strong> That is recorded here because the self-check asks the student to <em>"identify any and all portions of your submission that were not originally written by you."</em></p>
+<h3>External, non-classroom source</h3>
+<p>The skill derives from a <code>file-organizer</code> SKILL.md downloaded from an unattributed web source, which itself credits Justin Dielmann and references Claude Code. The original is untouched at <code>C:\Users\micah\Downloads\SKILL.md</code>. The installed skill was substantially rewritten for Windows PowerShell 5.1, and carries a provenance footer at <code>SKILL.md:192</code>. <strong>The user plans to ask the instructor whether adaptation is permitted; that question is unresolved.</strong></p>
+<h3>Prompt log, selected verbatim exchanges</h3>
+<table><thead><tr><th>Prompt (verbatim)</th><th>Response</th></tr></thead><tbody><tr><td><em>"actaully lets run it through you so you can document the out puts for me"</em></td><td>Ran the local-Ollama harness with <code>My files are messy, change that</code> / <code>a d b</code> / <code>a</code>; captured three transcripts under <code>pattern-runs\</code></td></tr><tr><td><em>"are the defulats required by the assigmnet"</em></td><td>Quoted Stage 2 (c), the <code>## Interview</code> template, and both rubric rows requiring lettered options and a stated default</td></tr><tr><td><em>"is that withing the rules of the assigmnet?"</em></td><td>Confirmed the worked-example edit qualifies as the "one change to <code>SKILL.md</code>" of Stage 3 Step 3, and recommended the strictly single-edit version</td></tr><tr><td><em>"did you track the findings properly"</em></td><td>Audited honestly: no refinement log existed; findings were chat-only. Created <code>REFINEMENT_LOG.md</code></td></tr><tr><td><em>"undo everything that happened after iteration1"</em></td><td>Restored <code>README.md</code> from git after finding it clobbered with commit-tidy output; rebuilt the log and transcript set</td></tr></tbody></table>
+<p><strong>Verification:</strong> every claim in <code>REFINEMENT_LOG.md</code> is traceable to a transcript under <code>pattern-runs\</code>, and quoted model output was checked against those files rather than against memory. One file, <code>README.md</code>, was found clobbered with Stage 1 commit-tidy output (<em>"Added retry logic to search client"</em>) and restored from git HEAD; a UTF-8 BOM introduced during that restore was removed and <code>git status</code> confirms the file is clean.</p>
+<p><strong>Not logged here:</strong> the user's own dictated content (persona, rules 1/2/3/5/6, interview edits). Those are the student's original work and their text is preserved verbatim in <code>SKILL.md</code> itself.</p>
+<hr>
+<h2>Open</h2>
+<ul>
+<li>Trigger tests in opencode have <strong>not</strong> been run. Both outcomes are required by</li>
+</ul>
+<p>Stage 3 Step 2, including the negative case.</p>
+<ul>
+<li>Instructor approval for adapting the downloaded skill is unresolved.</li>
+<li>No <code>README.md</code> disclosure answers drafted yet; the questions above are the</li>
+</ul>
+<p>source material.</p>
+<ul>
+<li>No separate code document written for <code>skillstudy/run_skill_dialog.py</code>.</li>
+<li><code>.agents\</code> is untracked, so the required GitHub link does not exist yet.</li>
+</ul>
+</body></html>
